@@ -18,7 +18,7 @@ export function buildExperience(
       summary:
         'Desarrollo de la plataforma de integración omnicanal, ventas y vinculación de clientes de la aseguradora.',
       highlights: [
-        'Servicios backend en C# (.NET 8 y .NET Framework) para contact center, campañas e integración con CRM.',
+        'Servicios backend en C# (.NET y .NET Framework) para contact center, campañas e integración con CRM.',
         'Microservicios en NestJS con arquitectura hexagonal, CQRS y validación de contratos.',
         'Modernización de microfrontends en Angular (Native Federation) y de su librería de componentes.',
         'Flujos de automatización e inteligencia artificial con n8n y modelos de OpenAI.',

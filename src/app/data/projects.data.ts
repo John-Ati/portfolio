@@ -34,10 +34,10 @@ export const PROJECTS: readonly Project[] = [
       'Migración de notificaciones de WhatsApp y servicios de campañas, e integración de una nueva plataforma de mensajería.',
       'Validaciones de contactos externos (duplicados, campos obligatorios y cédula ecuatoriana) y documentación con apiDoc.',
     ],
-    flow: ['Zoho CRM', 'API .NET 8', 'Kafka', 'Genesys Cloud', 'Oracle'],
+    flow: ['Zoho CRM', 'API .NET', 'Kafka', 'Genesys Cloud', 'Oracle'],
     stack: [
       'C#',
-      '.NET 8',
+      '.NET',
       'CQRS (MediatR)',
       'FluentValidation',
       'Autofac',
@@ -98,7 +98,7 @@ export const PROJECTS: readonly Project[] = [
     flow: ['Cron Python', 'Gateway NestJS', 'n8n', 'OpenAI', 'Dashboard'],
     stack: [
       'n8n',
-      'OpenAI GPT-4.1 mini',
+      'OpenAI',
       'NestJS',
       'Python',
       'FastAPI',
@@ -126,7 +126,7 @@ export const PROJECTS: readonly Project[] = [
       'Informe técnico de implementación y estimación de las fases siguientes.',
     ],
     flow: ['Webhook', 'n8n AI Agent', 'OpenAI', 'PostgreSQL + pgvector'],
-    stack: ['n8n', 'OpenAI GPT-4.1 mini', 'PostgreSQL 16', 'pgvector', 'REST'],
+    stack: ['n8n', 'OpenAI', 'PostgreSQL', 'pgvector', 'REST'],
   },
   {
     id: 'neocore-microfrontends',
@@ -147,7 +147,7 @@ export const PROJECTS: readonly Project[] = [
     ],
     flow: ['Shell', 'Native Federation', 'Microfrontends', 'Librería UI'],
     stack: [
-      'Angular 22',
+      'Angular',
       'TypeScript',
       'Native Federation',
       'Vitest',
@@ -173,7 +173,7 @@ export const PROJECTS: readonly Project[] = [
       'Mapeo de campos movido a configuración externa (JSON) y endpoint de registro de autoinspecciones.',
     ],
     flow: ['Zoho CRM', 'Web API', 'Genesys Cloud'],
-    stack: ['C#', 'ASP.NET Web API 2', '.NET Framework 4.8', 'RestSharp', 'OAuth2'],
+    stack: ['C#', 'ASP.NET Web API', '.NET Framework', 'RestSharp', 'OAuth2'],
   },
   {
     id: 'onboarding-forms',
@@ -191,8 +191,8 @@ export const PROJECTS: readonly Project[] = [
       'Validación OTP en el formulario de clientes.',
       'Corrección de mapeos y plantillas PDF: datos de contacto, secciones condicionales y saltos de página.',
     ],
-    flow: ['Angular', 'API .NET 8', 'PDF (Razor)', 'PostgreSQL'],
-    stack: ['Angular', 'TypeScript', 'C#', '.NET 8', 'Razor', 'PostgreSQL'],
+    flow: ['Angular', 'API .NET', 'PDF (Razor)', 'PostgreSQL'],
+    stack: ['Angular', 'TypeScript', 'C#', '.NET', 'Razor', 'PostgreSQL'],
   },
   {
     id: 'sellout',

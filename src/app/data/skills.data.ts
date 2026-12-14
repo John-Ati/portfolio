@@ -11,11 +11,11 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     command: '$ frontend',
     description: 'Interfaces y microfrontends para portales y sistemas empresariales.',
     skills: [
-      { name: 'Angular (17 a 22)', icon: 'angular', evidence: 'professional', sphere: true },
+      { name: 'Angular', icon: 'angular', evidence: 'professional', sphere: true },
       { name: 'TypeScript', icon: 'typescript', evidence: 'professional', sphere: true },
       { name: 'JavaScript', icon: 'javascript', evidence: 'professional', sphere: true },
-      { name: 'HTML5', icon: 'html5', evidence: 'professional', sphere: true },
-      { name: 'CSS3', icon: 'css', evidence: 'professional', sphere: true },
+      { name: 'HTML', icon: 'html5', evidence: 'professional', sphere: true },
+      { name: 'CSS', icon: 'css', evidence: 'professional', sphere: true },
       { name: 'Native Federation', icon: 'concept-federation', evidence: 'professional' },
       { name: 'Tailwind CSS', icon: 'tailwindcss', evidence: 'professional', sphere: true },
       { name: 'Bootstrap', icon: 'bootstrap', evidence: 'professional' },
@@ -28,7 +28,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     command: '$ backend',
     description: 'APIs REST, microservicios e integraciones con plataformas externas.',
     skills: [
-      { name: '.NET 8 / ASP.NET Core', icon: 'dotnet', evidence: 'professional', sphere: true },
+      { name: '.NET / ASP.NET Core', icon: 'dotnet', evidence: 'professional', sphere: true },
       { name: '.NET Framework (Web API)', icon: 'dotnet', evidence: 'professional' },
       { name: 'NestJS', icon: 'nestjs', evidence: 'professional', sphere: true },
       { name: 'Node.js', icon: 'nodedotjs', evidence: 'professional', sphere: true },
@@ -103,7 +103,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
     description: 'Agentes, flujos automatizados y desarrollo asistido por IA.',
     skills: [
       { name: 'n8n', icon: 'n8n', evidence: 'professional', sphere: true },
-      { name: 'OpenAI (GPT-4.1 mini)', icon: 'concept-openai', evidence: 'professional' },
+      { name: 'OpenAI', icon: 'concept-openai', evidence: 'professional' },
       {
         name: 'Agentes de IA y salida estructurada',
         icon: 'concept-agent',
