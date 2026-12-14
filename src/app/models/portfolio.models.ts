@@ -1,0 +1,104 @@
+/** Content models. Edit the files in `src/app/data` to update the portfolio. */
+
+export interface Profile {
+  readonly fullName: string;
+  readonly firstNames: string;
+  readonly lastNames: string;
+  readonly title: string;
+  readonly location: string;
+  readonly headline: string;
+  readonly heroRoles: readonly string[];
+  readonly about: readonly string[];
+  readonly pillars: readonly Pillar[];
+}
+
+export interface Pillar {
+  readonly code: string;
+  readonly title: string;
+  readonly description: string;
+}
+
+/** How a technology is backed by evidence. No proficiency levels are shown. */
+export type SkillEvidence = 'professional' | 'academic';
+
+export interface Skill {
+  readonly name: string;
+  /** Key in the icon registry. Missing icons render as a monogram. */
+  readonly icon?: string;
+  readonly evidence: SkillEvidence;
+  /** Shown in the sphere (hero) when true. */
+  readonly sphere?: boolean;
+}
+
+export interface SkillCategory {
+  readonly id: string;
+  readonly label: string;
+  readonly command: string;
+  readonly description: string;
+  readonly skills: readonly Skill[];
+}
+
+export type ProjectCategory = 'backend' | 'frontend' | 'ai' | 'integration';
+
+export interface Project {
+  readonly id: string;
+  readonly name: string;
+  readonly client: string;
+  readonly context: string;
+  readonly period: string | null;
+  readonly categories: readonly ProjectCategory[];
+  /** Marks verified proofs of concept. Other delivery states are not claimed. */
+  readonly proofOfConcept?: boolean;
+  readonly summary: string;
+  /** What the project is for (not a claim about the previous situation). */
+  readonly goal: string;
+  readonly role: string;
+  readonly highlights: readonly string[];
+  /** Ordered architecture flow, shown as a pipeline. */
+  readonly flow: readonly string[];
+  readonly stack: readonly string[];
+  readonly repoUrl?: string;
+  readonly demoUrl?: string;
+}
+
+export interface Assignment {
+  readonly company: string;
+  readonly client: string;
+  readonly period: string;
+  readonly description: string;
+}
+
+export interface Experience {
+  readonly id: string;
+  readonly company: string;
+  readonly role: string;
+  readonly start: string;
+  readonly end: string;
+  readonly location: string;
+  readonly current: boolean;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly assignments: readonly Assignment[];
+  readonly tags: readonly string[];
+}
+
+export interface Education {
+  readonly id: string;
+  readonly institution: string;
+  readonly degree: string;
+  readonly status: string;
+  readonly inProgress: boolean;
+  readonly detail?: string;
+}
+
+export type CourseArea = 'frontend' | 'backend' | 'ai' | 'tools';
+
+export interface Course {
+  /** Also the expected certificate file name in `public/assets/certificates`. */
+  readonly id: string;
+  readonly name: string;
+  readonly provider: string | null;
+  readonly date: string;
+  readonly area: CourseArea;
+  readonly topics: readonly string[];
+}

@@ -1,0 +1,82 @@
+<section id="inicio" class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner container">
+    <div class="hero__content">
+      <p class="status mono">
+        <span class="status__dot" aria-hidden="true"></span>
+        ONLINE // {{ profile.location }}
+      </p>
+
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__greeting mono">Hola, soy&#32;</span>
+        <span class="hero__name"
+          >{{ profile.firstNames }} <span class="accent">{{ profile.lastNames }}</span></span
+        >
+      </h1>
+
+      <p class="hero__role mono">
+        <span class="visually-hidden">{{ roles.join('. ') }}</span>
+        <span aria-hidden="true"
+          ><span class="accent">$</span> {{ typed() }}<span class="cursor"></span
+        ></span>
+      </p>
+
+      <p class="hero__headline">{{ profile.headline }}</p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#proyectos" (click)="goTo($event, 'proyectos')">
+          <app-ui-icon name="terminal" />
+          Ver_proyectos
+        </a>
+        @if (config.assets.cv; as cv) {
+          <a class="btn btn--ghost" [href]="cv" target="_blank" rel="noopener" download>
+            <app-ui-icon name="file" />
+            Descargar_CV
+          </a>
+        }
+        <a class="btn btn--ghost" href="#contacto" (click)="goTo($event, 'contacto')">
+          <app-ui-icon name="mail" />
+          Contacto
+        </a>
+      </div>
+
+      @if (config.githubUrl || config.linkedinUrl) {
+        <ul class="hero__social" role="list" aria-label="Perfiles profesionales">
+          @if (config.githubUrl; as github) {
+            <li>
+              <a
+                [href]="github"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub (se abre en una pestaña nueva)"
+              >
+                <app-ui-icon name="github" [size]="20" />
+              </a>
+            </li>
+          }
+          @if (config.linkedinUrl; as linkedin) {
+            <li>
+              <a
+                [href]="linkedin"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn (se abre en una pestaña nueva)"
+              >
+                <app-ui-icon name="linkedin" [size]="20" />
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__frame">
+        <div class="hero__frame-bar mono" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          ~/stack/core.3d
+        </div>
+        <app-tech-sphere [items]="sphereItems" />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <app-section-header
+      code="// 02 · stack"
+      title="Mis"
+      highlight="tecnologías"
+      headingId="skills-title"
+      subtitle="Tecnologías que uso en proyectos de cliente, agrupadas por área. Sin porcentajes: solo lo que puedo respaldar con trabajo real."
+    />
+
+    <div class="skills panel" appReveal>
+      <div class="skills__tabs" role="tablist" aria-label="Categorías de tecnologías">
+        @for (category of categories; track category.id; let i = $index) {
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            [id]="'skills-tab-' + category.id"
+            [attr.aria-selected]="activeIndex() === i"
+            aria-controls="skills-panel"
+            [attr.tabindex]="activeIndex() === i ? 0 : -1"
+            (click)="activeIndex.set(i)"
+            (keydown)="onTabKeydown($event)"
+          >
+            {{ category.command }}
+          </button>
+        }
+      </div>
+
+      <div
+        id="skills-panel"
+        class="skills__panel"
+        role="tabpanel"
+        [attr.aria-labelledby]="'skills-tab-' + active().id"
+      >
+        <div class="skills__head">
+          <h3>{{ active().label }}</h3>
+          <p>{{ active().description }}</p>
+        </div>
+
+        <ul class="skills__grid" role="list">
+          @for (skill of active().skills; track skill.name) {
+            <li class="skill" [class.skill--academic]="skill.evidence === 'academic'">
+              <app-tech-icon
+                class="skill__icon"
+                [name]="skill.name"
+                [iconKey]="skill.icon"
+                [size]="44"
+              />
+              <span class="skill__name">{{ skill.name }}</span>
+              @if (skill.evidence === 'academic') {
+                <span class="skill__badge mono">académico</span>
+              }
+            </li>
+          }
+        </ul>
+
+        <p class="skills__legend mono">
+          <span class="accent">●</span> uso en proyectos de cliente
+          <span class="skills__legend-sep">·</span>
+          <span class="skills__legend-academic">●</span> solo proyectos académicos
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

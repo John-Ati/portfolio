@@ -1,0 +1,98 @@
+<section id="proyectos" class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <app-section-header
+      code="// 03 · proyectos"
+      title="Mis"
+      highlight="proyectos"
+      headingId="projects-title"
+      subtitle="Proyectos profesionales en los que participé. Selecciona uno para ver su arquitectura, mi rol y el stack."
+    />
+
+    <div class="inspector panel" appReveal>
+      <div class="inspector__bar mono">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="inspector__path">~/proyectos/{{ selected().id }}</span>
+        <span class="inspector__count" aria-live="polite">
+          {{ selectedPosition() }} / {{ visible().length }}
+        </span>
+      </div>
+
+      <div class="inspector__filters tab-list" role="group" aria-label="Filtrar proyectos por área">
+        @for (item of filters; track item.id) {
+          <button
+            class="tab"
+            type="button"
+            [attr.aria-pressed]="filter() === item.id"
+            (click)="setFilter(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+
+      <div class="inspector__body">
+        <ul class="inspector__list" role="list" aria-label="Proyectos">
+          @for (project of visible(); track project.id; let i = $index) {
+            <li>
+              <button
+                class="item"
+                type="button"
+                [attr.aria-current]="!compact() && selected().id === project.id ? 'true' : null"
+                [attr.aria-haspopup]="compact() ? 'dialog' : null"
+                (click)="select(project)"
+              >
+                <span class="item__meta mono">
+                  <span class="item__index">{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+                  {{ categoryLabels[project.categories[0]] }}
+                  @if (project.proofOfConcept) {
+                    · POC
+                  }
+                </span>
+                <span class="item__name">{{ project.name }}</span>
+                <span class="item__client">{{ project.client }}</span>
+                <span class="item__stack mono">{{ project.stack.slice(0, 3).join(' · ') }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+
+        @if (!compact()) {
+          <div class="inspector__detail" aria-live="polite">
+            <app-project-detail
+              [project]="selected()"
+              [image]="imageFor(selected())"
+              headingId="project-detail-title"
+            />
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <dialog
+    #dialog
+    class="project-dialog"
+    aria-labelledby="project-dialog-title"
+    (close)="dialogOpen.set(false)"
+    (click)="onDialogClick($event)"
+  >
+    @if (dialogOpen()) {
+      <div class="project-dialog__inner">
+        <button
+          #closeButton
+          class="project-dialog__close"
+          type="button"
+          aria-label="Cerrar detalle del proyecto"
+          (click)="closeDialog()"
+        >
+          <app-ui-icon name="close" [size]="20" />
+        </button>
+        <app-project-detail
+          [project]="selected()"
+          [image]="imageFor(selected())"
+          headingId="project-dialog-title"
+        />
+      </div>
+    }
+  </dialog>
+</section>

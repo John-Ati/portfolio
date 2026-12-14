@@ -1,0 +1,82 @@
+@let p = project();
+<article class="detail">
+  <div class="detail__tags">
+    @for (category of p.categories; track category) {
+      <span class="chip">{{ categoryLabels[category] }}</span>
+    }
+    @if (p.proofOfConcept) {
+      <span class="chip chip--poc">PRUEBA DE CONCEPTO</span>
+    }
+  </div>
+
+  <h3 class="detail__title" [id]="headingId()">{{ p.name }}</h3>
+  <p class="detail__context mono">{{ contextLine() }}</p>
+
+  @if (image(); as src) {
+    <img
+      class="detail__image"
+      [src]="src"
+      [alt]="'Captura de ' + p.name"
+      loading="lazy"
+      decoding="async"
+    />
+  } @else {
+    <figure class="flow" [attr.aria-label]="'Flujo de arquitectura: ' + p.flow.join(', ')">
+      <figcaption class="flow__caption mono" aria-hidden="true">// flujo_arquitectura</figcaption>
+      <ol class="flow__steps" aria-hidden="true">
+        @for (step of p.flow; track $index) {
+          <li class="flow__step">
+            <span class="flow__index mono">0{{ $index + 1 }}</span>
+            {{ step }}
+          </li>
+        }
+      </ol>
+    </figure>
+  }
+
+  <p class="detail__summary">{{ p.summary }}</p>
+
+  <dl class="detail__facts">
+    <div>
+      <dt class="mono">// objetivo</dt>
+      <dd>{{ p.goal }}</dd>
+    </div>
+    <div>
+      <dt class="mono">// mi_rol</dt>
+      <dd>{{ p.role }}</dd>
+    </div>
+  </dl>
+
+  <h4 class="detail__subtitle mono">// aportes_clave</h4>
+  <ul class="detail__highlights" role="list">
+    @for (item of p.highlights; track $index) {
+      <li>{{ item }}</li>
+    }
+  </ul>
+
+  <h4 class="detail__subtitle mono">// stack</h4>
+  <ul class="detail__stack" role="list">
+    @for (tech of p.stack; track tech) {
+      <li class="chip">{{ tech }}</li>
+    }
+  </ul>
+
+  <div class="detail__links">
+    @if (p.repoUrl) {
+      <a class="btn btn--ghost" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">
+        <app-ui-icon name="github" /> Repositorio
+      </a>
+    }
+    @if (p.demoUrl) {
+      <a class="btn btn--primary" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
+        <app-ui-icon name="external" /> Demo
+      </a>
+    }
+    @if (!p.repoUrl && !p.demoUrl) {
+      <p class="detail__private mono">
+        <app-ui-icon name="lock" [size]="16" />
+        Proyecto de cliente: el código y las capturas son privados.
+      </p>
+    }
+  </div>
+</article>

@@ -1,0 +1,111 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+
+  &__count {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+  }
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+  list-style: none;
+}
+
+.course {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.3rem;
+  animation: card-in 0.4s var(--ease) both;
+  transition:
+    border-color 0.25s,
+    transform 0.25s var(--ease),
+    box-shadow 0.25s;
+
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 30px rgb(var(--accent-rgb) / 8%);
+    transform: translateY(-4px);
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px dashed var(--border);
+    color: var(--text-dim);
+    font-size: 0.7rem;
+
+    time {
+      color: var(--accent);
+    }
+  }
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 0.3rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--accent);
+  }
+
+  &__name {
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  &__provider {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  &__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    list-style: none;
+  }
+
+  &__footer {
+    margin-top: auto;
+    padding-top: 0.6rem;
+  }
+
+  &__link {
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .toolbar .tab-list {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+
+    .tab {
+      flex: none;
+    }
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

@@ -1,0 +1,59 @@
+<section id="cursos" class="section" aria-labelledby="courses-title">
+  <div class="container">
+    <app-section-header
+      code="// 06 · aprendizaje"
+      title="Cursos y"
+      highlight="certificaciones"
+      headingId="courses-title"
+      subtitle="Formación complementaria relacionada con el stack que uso."
+    />
+
+    <div class="toolbar">
+      <div class="tab-list" role="group" aria-label="Filtrar cursos por área">
+        @for (item of filters; track item.id) {
+          <button
+            class="tab"
+            type="button"
+            [attr.aria-pressed]="filter() === item.id"
+            (click)="filter.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+      <p class="toolbar__count mono">cursos: {{ courses().length }} / {{ total }}</p>
+    </div>
+
+    <ul class="courses" role="list" aria-live="polite">
+      @for (course of courses(); track course.id; let i = $index) {
+        <li class="course panel">
+          <header class="course__head mono">
+            <span>CURSO_{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
+            <time>{{ course.date }}</time>
+          </header>
+          <span class="course__icon" aria-hidden="true"
+            ><app-ui-icon name="award" [size]="22"
+          /></span>
+          <h3 class="course__name">{{ course.name }}</h3>
+          <p class="course__provider mono">{{ course.provider ?? 'Plataforma no especificada' }}</p>
+          <ul class="course__topics" role="list" aria-label="Temas">
+            @for (topic of course.topics; track topic) {
+              <li class="chip">{{ topic }}</li>
+            }
+          </ul>
+          @if (certificateFor(course); as file) {
+            <footer class="course__footer">
+              <a class="btn btn--ghost course__link" [href]="file" target="_blank" rel="noopener">
+                <app-ui-icon name="external" [size]="16" />
+                Ver_certificado
+                <span class="visually-hidden"
+                  >de {{ course.name }} (se abre en una pestaña nueva)</span
+                >
+              </a>
+            </footer>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>
