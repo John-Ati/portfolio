@@ -81,7 +81,8 @@ const cvFiles = scanFolder('cv', ['.pdf']);
 const config = {
   siteUrl: readUrl('SITE_URL'),
   contactEmail: readEmail('CONTACT_EMAIL'),
-  githubUrl: readUrl('GITHUB_URL'),
+  // CI providers such as GitHub Actions reserve the GITHUB_ prefix, so PROFILE_GITHUB_URL also works.
+  githubUrl: readUrl(process.env.PROFILE_GITHUB_URL ? 'PROFILE_GITHUB_URL' : 'GITHUB_URL'),
   linkedinUrl: readUrl('LINKEDIN_URL'),
   currentRole: readText('VIAMATICA_ROLE', 'Desarrollador Full Stack'),
   currentRoleStart: readText('VIAMATICA_START', 'Junio 2023'),

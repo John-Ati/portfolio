@@ -109,12 +109,19 @@ The portfolio is a single page with one clean URL per section: `/`, `/sobre-mi`,
 
 ## Deploying to Cloudflare Pages
 
-1. In Cloudflare: _Workers & Pages → Create → Pages → Connect to Git_ and pick this repository.
-2. Build settings: framework preset _None_, build command `npm run build`,
-   output directory `dist/portfolio/browser`. `.node-version` selects Node 24.
-3. Add the same variables as in `.env` under _Environment variables_
-   (`SITE_URL` must be the final `*.pages.dev` or custom domain URL).
-4. `public/_headers` adds the security and cache headers. Every push to `main` redeploys.
+Deployment runs in GitHub Actions (`.github/workflows/deploy.yml`): every push to `main` tests,
+builds and uploads `dist/portfolio/browser` to the Cloudflare Pages project `portfolio`
+(created on the first run). Pull requests only test and build.
+
+1. In Cloudflare, create an API token with the _Cloudflare Pages: Edit_ permission and copy
+   your Account ID.
+2. In GitHub, _Settings → Secrets and variables → Actions_:
+   - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+   - Variables (optional, public values): `SITE_URL`, `CONTACT_EMAIL`, `PROFILE_GITHUB_URL`,
+     `LINKEDIN_URL`, `VIAMATICA_ROLE`, `VIAMATICA_START`.
+3. Run the workflow (push to `main` or _Actions → Deploy to Cloudflare Pages → Run workflow_).
+
+`.node-version` selects Node 24 and `public/_headers` adds the security and cache headers.
 
 ## Deploying to Vercel
 
