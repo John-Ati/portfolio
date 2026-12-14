@@ -110,7 +110,7 @@ The portfolio is a single page with one clean URL per section: `/`, `/sobre-mi`,
 ## Deploying to Cloudflare Pages
 
 Deployment runs in GitHub Actions (`.github/workflows/deploy.yml`): every push to `main` tests,
-builds and uploads `dist/portfolio/browser` to the Cloudflare Pages project `portfolio`
+builds and uploads `dist/portfolio/browser` to the Cloudflare Pages project `john-ati` (https://john-ati.pages.dev)
 (created on the first run). Pull requests only test and build.
 
 1. In Cloudflare, create an API token with the _Cloudflare Pages: Edit_ permission and copy
