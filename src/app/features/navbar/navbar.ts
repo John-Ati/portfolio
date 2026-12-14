@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { NAV_ITEMS, sectionUrl } from '../../core/navigation';
+import { MENU_ITEMS, MENU_PARENT, NAV_ITEMS, sectionUrl } from '../../core/navigation';
 import { ScrollService } from '../../core/services/scroll.service';
 import { ThemeService, type ThemeMode } from '../../core/services/theme.service';
 import { UiIcon } from '../../shared/ui/ui-icon';
@@ -32,7 +32,7 @@ export class Navbar {
     dark: 'Oscuro',
   };
   protected readonly themeIcons = { system: 'monitor', light: 'sun', dark: 'moon' } as const;
-  protected readonly items = NAV_ITEMS;
+  protected readonly items = MENU_ITEMS;
   protected readonly activeId = signal(NAV_ITEMS[0].id);
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
@@ -50,7 +50,7 @@ export class Navbar {
       onScroll();
       window.addEventListener('scroll', onScroll, { passive: true });
 
-      const desktop = matchMedia('(min-width: 1101px)');
+      const desktop = matchMedia('(min-width: 961px)');
       const onResize = (event: MediaQueryListEvent) => event.matches && this.menuOpen.set(false);
       desktop.addEventListener('change', onResize);
 
@@ -59,13 +59,13 @@ export class Navbar {
         (entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
-            this.activeId.set(entry.target.id);
+            this.activeId.set(MENU_PARENT[entry.target.id] ?? entry.target.id);
             this.scroll.syncUrl(entry.target.id);
           }
         },
         { rootMargin: '-35% 0px -60% 0px' },
       );
-      for (const item of this.items) {
+      for (const item of NAV_ITEMS) {
         const section = this.document.getElementById(item.id);
         if (section) observer.observe(section);
       }
@@ -84,7 +84,7 @@ export class Navbar {
   protected navigate(event: Event, id: string): void {
     event.preventDefault();
     this.menuOpen.set(false);
-    this.activeId.set(id);
+    this.activeId.set(MENU_PARENT[id] ?? id);
     this.scroll.scrollToSection(id);
   }
 

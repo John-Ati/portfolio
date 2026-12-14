@@ -51,17 +51,26 @@ function readText(key, fallback) {
 }
 
 const IMAGE_EXT = ['.webp', '.avif', '.jpg', '.jpeg', '.png'];
-const CERT_EXT = ['.pdf', ...IMAGE_EXT];
+// Images first: when both exist, the image wins so the course card can show a preview.
+const CERT_EXT = [...IMAGE_EXT, '.pdf'];
 
-/** Maps file basenames (without extension) to their public URL path. */
+/**
+ * Maps file basenames (without extension) to their public URL path.
+ * When several files share a name, the extension listed first in `extensions` wins.
+ */
 function scanFolder(folder, extensions) {
   const dir = join(root, 'public', 'assets', folder);
   const result = {};
+  const rank = {};
   if (!existsSync(dir)) return result;
   for (const file of readdirSync(dir)) {
     const ext = extname(file).toLowerCase();
     if (!extensions.includes(ext)) continue;
-    result[basename(file, extname(file)).toLowerCase()] = `assets/${folder}/${file}`;
+    const key = basename(file, extname(file)).toLowerCase();
+    const priority = extensions.indexOf(ext);
+    if (key in rank && rank[key] <= priority) continue;
+    rank[key] = priority;
+    result[key] = `assets/${folder}/${file}`;
   }
   return result;
 }

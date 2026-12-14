@@ -17,6 +17,17 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'contacto', label: 'Contacto', path: 'contacto' },
 ];
 
+/**
+ * Links shown in the navigation bar. Sections not listed are reached from a related link:
+ * the logo goes home, "Cursos" belongs to "Formación" and "Contacto" is a separate button.
+ */
+export const MENU_ITEMS: readonly NavItem[] = NAV_ITEMS.filter((item) =>
+  ['sobre-mi', 'skills', 'proyectos', 'experiencia', 'formacion'].includes(item.id),
+);
+
+/** Menu entry highlighted while a section is on screen (e.g. "cursos" highlights "formacion"). */
+export const MENU_PARENT: Readonly<Record<string, string>> = { cursos: 'formacion' };
+
 /** Clean URL of a section, e.g. `/proyectos`. Unknown ids fall back to the home page. */
 export function sectionUrl(id: string): string {
   return `/${NAV_ITEMS.find((item) => item.id === id)?.path ?? ''}`;

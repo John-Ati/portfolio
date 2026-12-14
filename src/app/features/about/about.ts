@@ -1,7 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { EDUCATION } from '../../data/career.data';
+import { COURSES, EDUCATION } from '../../data/career.data';
+import { PROJECTS } from '../../data/projects.data';
+import { SKILL_CATEGORIES } from '../../data/skills.data';
+import { ScrollService } from '../../core/services/scroll.service';
+import { UiIcon } from '../../shared/ui/ui-icon';
 import { PROFILE } from '../../data/profile.data';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
@@ -16,7 +20,7 @@ interface TerminalTab {
 
 @Component({
   selector: 'app-about',
-  imports: [SectionHeader, RevealDirective, NgOptimizedImage],
+  imports: [SectionHeader, RevealDirective, NgOptimizedImage, UiIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './about.html',
   styleUrl: './about.scss',
@@ -24,6 +28,17 @@ interface TerminalTab {
 export class About {
   protected readonly config = inject(SITE_CONFIG);
   protected readonly profile = PROFILE;
+  private readonly scroll = inject(ScrollService);
+
+  /** Figures derived from the portfolio data, so they never drift from the content. */
+  protected readonly stats = [
+    { value: PROJECTS.length, label: 'proyectos' },
+    {
+      value: SKILL_CATEGORIES.reduce((total, category) => total + category.skills.length, 0),
+      label: 'tecnologías',
+    },
+    { value: COURSES.length, label: 'cursos' },
+  ];
 
   protected readonly tabs: readonly TerminalTab[] = [
     {
@@ -65,6 +80,11 @@ export class About {
 
   protected readonly activeIndex = signal(0);
   protected readonly activeTab = computed(() => this.tabs[this.activeIndex()]);
+
+  protected goTo(event: Event, id: string): void {
+    event.preventDefault();
+    this.scroll.scrollToSection(id);
+  }
 
   protected onTabKeydown(event: KeyboardEvent): void {
     const index = nextTabIndex(event.key, this.activeIndex(), this.tabs.length);

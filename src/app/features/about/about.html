@@ -15,20 +15,24 @@
             <img
               class="profile__photo"
               [ngSrc]="photo"
-              width="112"
-              height="112"
+              width="96"
+              height="96"
               [alt]="'Fotografía de ' + profile.fullName"
             />
           } @else {
             <span class="profile__initials" aria-hidden="true">JA</span>
           }
-          <div>
+          <div class="profile__identity">
             <p class="profile__code mono" aria-hidden="true">dev_profile.md</p>
-            <h3 class="profile__title">{{ config.currentRole }}</h3>
-            <p class="profile__subtitle">{{ profile.title }} · {{ profile.location }}</p>
+            <h3 class="profile__name">{{ profile.fullName }}</h3>
+            <p class="profile__role">{{ config.currentRole }} · {{ profile.title }}</p>
+            <p class="profile__location mono">
+              <app-ui-icon name="pin" [size]="14" /> {{ profile.location }}
+            </p>
           </div>
         </header>
 
+        <p class="profile__tagline">{{ profile.tagline }}</p>
         @for (paragraph of profile.about; track $index) {
           <p class="profile__text">{{ paragraph }}</p>
         }
@@ -42,52 +46,83 @@
             </li>
           }
         </ul>
+
+        <div class="profile__actions">
+          @if (config.assets.cv; as cv) {
+            <a class="btn btn--primary" [href]="cv" target="_blank" rel="noopener" download>
+              <app-ui-icon name="file" /> Descargar_CV
+            </a>
+          }
+          <a
+            class="btn"
+            [class.btn--primary]="!config.assets.cv"
+            [class.btn--ghost]="!!config.assets.cv"
+            href="/proyectos"
+            (click)="goTo($event, 'proyectos')"
+          >
+            <app-ui-icon name="terminal" /> Ver_proyectos
+          </a>
+          <a class="btn btn--ghost" href="/contacto" (click)="goTo($event, 'contacto')">
+            <app-ui-icon name="mail" /> Contacto
+          </a>
+        </div>
       </article>
 
-      <div class="panel terminal" appReveal>
-        <div class="terminal__bar mono" aria-hidden="true">
-          <span class="dots"><i></i><i></i><i></i></span>
-          john&#64;portfolio: ~/perfil
-        </div>
+      <div class="about__side">
+        <div class="panel terminal" appReveal>
+          <div class="terminal__bar mono" aria-hidden="true">
+            <span class="dots"><i></i><i></i><i></i></span>
+            john&#64;portfolio: ~/perfil
+          </div>
 
-        <div class="terminal__tabs tab-list" role="tablist" aria-label="Información del perfil">
-          @for (tab of tabs; track tab.id; let i = $index) {
-            <button
-              class="tab"
-              type="button"
-              role="tab"
-              [id]="'about-tab-' + tab.id"
-              [attr.aria-selected]="activeIndex() === i"
-              [attr.aria-controls]="'about-panel'"
-              [attr.tabindex]="activeIndex() === i ? 0 : -1"
-              (click)="activeIndex.set(i)"
-              (keydown)="onTabKeydown($event)"
-            >
-              $ {{ tab.label }}
-            </button>
-          }
-        </div>
-
-        <div
-          id="about-panel"
-          class="terminal__body mono"
-          role="tabpanel"
-          [attr.aria-labelledby]="'about-tab-' + activeTab().id"
-          tabindex="0"
-        >
-          <p class="terminal__command"><span class="accent">$</span> {{ activeTab().command }}</p>
-          <dl class="terminal__lines">
-            @for (line of activeTab().lines; track $index) {
-              <div class="terminal__line">
-                <dt>{{ line.key }}:</dt>
-                <dd>{{ line.value }}</dd>
-              </div>
+          <div class="terminal__tabs tab-list" role="tablist" aria-label="Información del perfil">
+            @for (tab of tabs; track tab.id; let i = $index) {
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                [id]="'about-tab-' + tab.id"
+                [attr.aria-selected]="activeIndex() === i"
+                [attr.aria-controls]="'about-panel'"
+                [attr.tabindex]="activeIndex() === i ? 0 : -1"
+                (click)="activeIndex.set(i)"
+                (keydown)="onTabKeydown($event)"
+              >
+                $ {{ tab.label }}
+              </button>
             }
-          </dl>
-          <p class="terminal__prompt" aria-hidden="true">
-            <span class="accent">$</span> <span class="cursor"></span>
-          </p>
+          </div>
+
+          <div
+            id="about-panel"
+            class="terminal__body mono"
+            role="tabpanel"
+            [attr.aria-labelledby]="'about-tab-' + activeTab().id"
+            tabindex="0"
+          >
+            <p class="terminal__command"><span class="accent">$</span> {{ activeTab().command }}</p>
+            <dl class="terminal__lines">
+              @for (line of activeTab().lines; track $index) {
+                <div class="terminal__line">
+                  <dt>{{ line.key }}:</dt>
+                  <dd>{{ line.value }}</dd>
+                </div>
+              }
+            </dl>
+            <p class="terminal__prompt" aria-hidden="true">
+              <span class="accent">$</span> <span class="cursor"></span>
+            </p>
+          </div>
         </div>
+
+        <ul class="stats" role="list" appReveal>
+          @for (stat of stats; track stat.label) {
+            <li class="stat panel">
+              <strong class="stat__value">{{ stat.value }}</strong>
+              <span class="stat__label mono">{{ stat.label }}</span>
+            </li>
+          }
+        </ul>
       </div>
     </div>
   </div>

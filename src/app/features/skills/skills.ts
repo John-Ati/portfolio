@@ -48,6 +48,15 @@ export class Skills {
   protected readonly activeIndex = signal(0);
   protected readonly active = computed(() => this.tabs[this.activeIndex()]);
   protected readonly showsAll = computed(() => this.active().id === ALL_TAB.id);
+  /** Index of the first tile of each group, so the color wave runs across all groups in order. */
+  protected readonly groupOffsets = computed(() => {
+    let total = 0;
+    return this.active().groups.map((group) => {
+      const offset = total;
+      total += group.skills.length;
+      return offset;
+    });
+  });
 
   protected onTabKeydown(event: KeyboardEvent): void {
     const index = nextTabIndex(event.key, this.activeIndex(), this.tabs.length);

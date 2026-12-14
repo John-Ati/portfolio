@@ -1,8 +1,13 @@
 .about {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   align-items: start;
   gap: 1.5rem;
+}
+
+.about__side {
+  display: grid;
+  gap: 1rem;
 }
 
 .profile {
@@ -12,14 +17,16 @@
     display: flex;
     align-items: center;
     gap: 1.2rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px dashed var(--border);
   }
 
   &__photo,
   &__initials {
     flex: none;
-    width: 112px;
-    height: 112px;
+    width: 96px;
+    height: 96px;
     border: 2px solid var(--accent);
     border-radius: var(--radius);
     box-shadow: var(--accent-glow);
@@ -35,70 +42,150 @@
     background: var(--accent-soft);
     color: var(--accent);
     font-family: var(--font-display);
-    font-size: 2.2rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  &__identity {
+    min-width: 0;
   }
 
   &__code {
     color: var(--text-dim);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
   }
 
-  &__title {
+  &__name {
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  }
+
+  &__role {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  &__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     margin-top: 0.2rem;
-    font-size: clamp(1.3rem, 3vw, 1.7rem);
+    color: var(--accent);
+    font-size: 0.78rem;
   }
 
-  &__subtitle {
+  &__tagline {
+    margin-bottom: 0.8rem;
     color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   &__text {
-    margin-bottom: 1rem;
+    margin-bottom: 0.9rem;
     color: var(--text-muted);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
   }
 }
 
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
-  margin-top: 1.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.2rem;
   list-style: none;
 }
 
 .pillar {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 1rem;
+  gap: 0.25rem;
+  padding: 0.9rem 1rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elevated);
   transition:
-    border-color 0.2s,
-    transform 0.2s var(--ease);
+    border-color 0.25s,
+    transform 0.25s var(--ease);
 
   &:hover {
     border-color: var(--border-strong);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
 
   &__code {
     color: var(--accent);
     font-size: 0.68rem;
+    letter-spacing: 0.08em;
   }
 
   &__title {
-    font-family: var(--font-display);
-    font-weight: 700;
+    font-size: 0.98rem;
   }
 
   &__text {
     color: var(--text-muted);
     font-size: 0.85rem;
     line-height: 1.5;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 1.1rem 0.75rem;
+  text-align: center;
+
+  &__value {
+    color: var(--accent);
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    line-height: 1;
+  }
+
+  &__label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+@media (max-width: 1000px) {
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .profile__head {
+    align-items: flex-start;
+  }
+
+  .profile__photo,
+  .profile__initials {
+    width: 72px;
+    height: 72px;
+    font-size: 1.5rem;
   }
 }
 
@@ -186,22 +273,7 @@
   animation: blink 1s steps(2, start) infinite;
 }
 
-@media (max-width: 960px) {
-  .about {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 640px) {
-  .pillars {
-    grid-template-columns: 1fr;
-  }
-
-  .profile__head {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .terminal__line {
     grid-template-columns: 1fr;
     gap: 0.1rem;

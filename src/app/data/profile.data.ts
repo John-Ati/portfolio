@@ -10,29 +10,31 @@ export const PROFILE: Profile = {
     'Diseño y desarrollo aplicaciones web de punta a punta: interfaces modernas, servicios backend escalables, integraciones entre sistemas y automatización con inteligencia artificial.',
   /** Typed after the title and the current role (from .env). */
   heroRoles: ['Frontend · Backend · Integraciones', 'Automatización con IA'],
+  tagline: 'Full Stack · Integraciones · Automatización con IA',
   about: [
-    'Soy Ingeniero de Software por la Universidad de Guayaquil y trabajo como desarrollador en Viamatica. Desde septiembre de 2025 formo parte del equipo de Citytech que desarrolla la plataforma de integración omnicanal, ventas y vinculación de Aseguradora del Sur.',
-    'Construyo servicios backend en C# (.NET) y NestJS con arquitectura hexagonal y CQRS, microfrontends en Angular con Native Federation y flujos de automatización con n8n y modelos de OpenAI. Trabajo sobre Oracle y PostgreSQL, con integraciones hacia Zoho CRM, Genesys Cloud y Apache Kafka.',
-    'Parto de la especificación: defino criterios de aceptación y pruebas antes de implementar, y uso herramientas de IA como Claude Code bajo revisión. Actualmente curso la Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos en la UNEMI.',
+    'Soy Ingeniero de Software por la Universidad de Guayaquil y desarrollador en Viamatica. Construyo soluciones de punta a punta: interfaces web, servicios backend, integraciones entre sistemas y automatizaciones, guiado por especificaciones y pruebas.',
+    'Hoy formo parte del equipo que desarrolla la plataforma de integración omnicanal y ventas de Aseguradora del Sur, en una asignación en Citytech, y curso la Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos en la UNEMI.',
   ],
   pillars: [
     {
-      code: '01 // BACKEND',
-      title: 'Servicios backend e integraciones',
-      description:
-        'APIs y microservicios con .NET y Node.js, arquitectura limpia, mensajería por eventos y bases de datos relacionales y NoSQL.',
-    },
-    {
-      code: '02 // FRONTEND',
+      code: '01 // FRONTEND',
       title: 'Aplicaciones web',
-      description:
-        'Interfaces modernas y accesibles con Angular y TypeScript, arquitecturas de microfrontends, componentes reutilizables y pruebas automatizadas.',
+      description: 'Angular, TypeScript, microfrontends y componentes reutilizables.',
     },
     {
-      code: '03 // IA',
+      code: '02 // BACKEND',
+      title: 'APIs y microservicios',
+      description: '.NET y NestJS con arquitectura limpia, CQRS y pruebas.',
+    },
+    {
+      code: '03 // INTEGRACIÓN',
+      title: 'Sistemas conectados',
+      description: 'CRM, contact center y mensajería por eventos con Kafka.',
+    },
+    {
+      code: '04 // IA',
       title: 'Automatización con IA',
-      description:
-        'Flujos y agentes conversacionales que integran modelos de lenguaje con los sistemas del negocio y sus bases de conocimiento.',
+      description: 'Flujos y agentes con n8n y modelos de lenguaje.',
     },
   ],
 };

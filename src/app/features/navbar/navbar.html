@@ -11,6 +11,13 @@
     </a>
 
     <div class="navbar__actions">
+      <a
+        class="btn btn--primary navbar__cta"
+        [href]="urlOf('contacto')"
+        (click)="navigate($event, 'contacto')"
+      >
+        <app-ui-icon name="mail" [size]="16" /> Contacto
+      </a>
       <button
         class="theme-toggle"
         type="button"

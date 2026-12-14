@@ -5,8 +5,7 @@ static prerendering with incremental hydration), TypeScript in strict mode and S
 
 - Terminal-inspired design system with dark and light themes; every component and visual was
   written for this project.
-- Content comes only from the verified CV. Client source code is private, so projects show an
-  architecture flow instead of screenshots unless you add authorized images.
+- Content comes from the verified CV and lives in typed data files, separate from the components.
 
 ## Requirements
 
@@ -118,20 +117,6 @@ The portfolio is a single page with one clean URL per section: `/`, `/sobre-mi`,
 4. Deploy. Every push to the main branch redeploys the site.
 
 Any static host works as well: upload the contents of `dist/portfolio/browser`.
-
-## Roadmap
-
-Ideas planned for later versions (not implemented yet):
-
-- **Live mini demos of the professional projects**, built with fictitious data and no client code or
-  names, so visitors can try the concepts instead of only reading about them. Candidates:
-  - Omnichannel contact center integration: a simulated CRM → contact center flow (campaigns, contact
-    upload, message status) with a visual event timeline.
-  - AI call quality review: upload or pick a sample transcript and see a weighted quality score.
-  - Lead pre-qualification chat agent with a mocked knowledge base.
-- Each demo would live under its own lazy-loaded route (for example `/demos/omnicanal`) and be linked
-  from the matching project in the projects inspector.
-- Certificate images for every course (see _Files you add_).
 
 ## Accessibility and performance notes
 

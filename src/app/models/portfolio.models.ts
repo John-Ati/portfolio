@@ -7,6 +7,8 @@ export interface Profile {
   readonly title: string;
   readonly location: string;
   readonly headline: string;
+  /** Short positioning line shown at the top of the About section. */
+  readonly tagline: string;
   readonly heroRoles: readonly string[];
   readonly about: readonly string[];
   readonly pillars: readonly Pillar[];

@@ -61,22 +61,18 @@
     }
   </ul>
 
-  <div class="detail__links">
-    @if (p.repoUrl) {
-      <a class="btn btn--ghost" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">
-        <app-ui-icon name="github" /> Repositorio
-      </a>
-    }
-    @if (p.demoUrl) {
-      <a class="btn btn--primary" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
-        <app-ui-icon name="external" /> Demo
-      </a>
-    }
-    @if (!p.repoUrl && !p.demoUrl) {
-      <p class="detail__private mono">
-        <app-ui-icon name="lock" [size]="16" />
-        Proyecto de cliente: el código y las capturas son privados.
-      </p>
-    }
-  </div>
+  @if (p.repoUrl || p.demoUrl) {
+    <div class="detail__links">
+      @if (p.repoUrl) {
+        <a class="btn btn--ghost" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">
+          <app-ui-icon name="github" /> Repositorio
+        </a>
+      }
+      @if (p.demoUrl) {
+        <a class="btn btn--primary" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
+          <app-ui-icon name="external" /> Ver demo
+        </a>
+      }
+    </div>
+  }
 </article>
