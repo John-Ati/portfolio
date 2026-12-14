@@ -9,6 +9,7 @@
     "prebuild": "npm run config",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run config",
     "test": "ng test --watch=false",
     "preview": "npx --yes serve dist/portfolio/browser"
   },
