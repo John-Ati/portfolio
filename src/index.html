@@ -12,18 +12,14 @@
     <meta name="theme-color" content="#0a0d13" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <!-- Applies the saved or system theme before first paint (same rule as ThemeService). -->
+    <!-- Applies the saved theme (dark by default) before first paint, same rule as ThemeService. -->
     <script>
       (function () {
         var theme = 'dark';
         try {
           var saved = localStorage.getItem('theme');
-          theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
+          var prefersLight = matchMedia('(prefers-color-scheme: light)').matches;
+          if (saved === 'light' || (saved === 'system' && prefersLight)) theme = 'light';
         } catch (e) {}
         document.documentElement.setAttribute('data-theme', theme);
       })();

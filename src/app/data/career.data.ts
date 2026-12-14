@@ -7,35 +7,55 @@ export function buildExperience(
 ): readonly Experience[] {
   return [
     {
-      id: 'viamatica',
+      id: 'viamatica-citytech',
       company: 'Viamatica S.A.',
+      context: 'Asignación en Citytech para Aseguradora del Sur',
       role: config.currentRole,
-      start: config.currentRoleStart,
+      start: 'Septiembre 2025',
       end: 'Actualidad',
       location: 'Ecuador',
       current: true,
       summary:
-        'Desarrollo backend, frontend y automatización con IA para proyectos de clientes de los sectores asegurador, público y corporativo.',
+        'Desarrollo de la plataforma de integración omnicanal, ventas y vinculación de clientes de la aseguradora.',
       highlights: [
-        'Servicios backend en C# (.NET 8 y .NET Framework) y NestJS para integración, contact center y ventas.',
-        'Frontend en Angular con microfrontends (Module Federation y Native Federation).',
-        'Casos de uso con arquitectura hexagonal / Clean Architecture: puertos, adaptadores y CQRS.',
-        'Consultas y repositorios sobre Oracle, PostgreSQL y MongoDB.',
-        'Automatización de procesos con n8n y modelos de OpenAI.',
-        'Pruebas unitarias y e2e, documentación de APIs y estándares de calidad (SonarQube, ESLint, Prettier).',
-        'Sprints Scrum, estimación de requerimientos y paquetes y checklists para pases a producción.',
-        'Prácticas de seguridad alineadas con ISO/IEC 27001: sin datos personales en logs, feature flags y JWT.',
+        'Servicios backend en C# (.NET 8 y .NET Framework) para contact center, campañas e integración con CRM.',
+        'Microservicios en NestJS con arquitectura hexagonal, CQRS y validación de contratos.',
+        'Modernización de microfrontends en Angular (Native Federation) y de su librería de componentes.',
+        'Flujos de automatización e inteligencia artificial con n8n y modelos de OpenAI.',
+        'Integraciones con Zoho CRM, Genesys Cloud y mensajería por eventos con Apache Kafka.',
+        'Consultas y repositorios sobre Oracle y PostgreSQL.',
+        'Pruebas unitarias y e2e, documentación de APIs y estándares de calidad (SonarQube, ESLint).',
+        'Sprints Scrum, estimación de requerimientos y pases a producción con prácticas de seguridad ISO/IEC 27001.',
       ],
-      assignments: [
-        {
-          company: 'Citytech',
-          client: 'Aseguradora del Sur',
-          period: 'Septiembre 2025 – Actualidad',
-          description:
-            'Plataforma de integración omnicanal, ventas y vinculación: APIs .NET, microservicios NestJS, microfrontends Angular y flujos de IA con n8n.',
-        },
+      tags: ['C#', '.NET', 'NestJS', 'Angular', 'Oracle', 'Kafka', 'n8n', 'OpenAI'],
+    },
+    {
+      id: 'viamatica-projects',
+      company: 'Viamatica S.A.',
+      context: 'Proyectos para clientes de los sectores corporativo y público',
+      role: config.currentRole,
+      start: config.currentRoleStart,
+      end: 'Agosto 2025',
+      location: 'Ecuador',
+      current: false,
+      summary:
+        'Desarrollo de portales, módulos web y microservicios para distintos clientes de la empresa.',
+      highlights: [
+        'Módulos web con arquitectura de microfrontends en Angular (Module Federation).',
+        'Aplicativo con CMS y mapas interactivos con Leaflet sobre microservicios en Node.js.',
+        'Portal de gestión de solicitudes con notificaciones por API y dashboards con ApexCharts.',
+        'Frontend modular en Angular sobre APIs en NestJS documentadas con Swagger.',
+        'Persistencia en PostgreSQL y MongoDB.',
       ],
-      tags: ['C#', '.NET', 'NestJS', 'Angular', 'Oracle', 'Kafka', 'n8n'],
+      tags: [
+        'Angular',
+        'Module Federation',
+        'Node.js',
+        'NestJS',
+        'PostgreSQL',
+        'MongoDB',
+        'Leaflet',
+      ],
     },
     {
       id: 'telenews',
@@ -51,7 +71,6 @@ export function buildExperience(
         'Asistencia en la configuración de módems, routers y decodificadores.',
         'Orientación a clientes sobre productos y servicios.',
       ],
-      assignments: [],
       tags: ['Soporte', 'Redes', 'Atención al cliente'],
     },
   ];
@@ -64,6 +83,8 @@ export const EDUCATION: readonly Education[] = [
     degree: 'Ingeniería de Software',
     status: 'Título obtenido: Ingeniero de Software',
     inProgress: false,
+    level: 'Pregrado',
+    acronym: 'UG',
   },
   {
     id: 'unemi',
@@ -72,7 +93,10 @@ export const EDUCATION: readonly Education[] = [
       'Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos',
     status: 'En curso',
     inProgress: true,
+    level: 'Posgrado · Maestría',
+    acronym: 'UNEMI',
     detail: '5 de 15 módulos aprobados',
+    progress: { done: 5, total: 15 },
   },
 ];
 

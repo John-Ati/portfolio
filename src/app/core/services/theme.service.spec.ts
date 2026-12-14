@@ -4,9 +4,10 @@ import { ThemeService } from './theme.service';
 describe('ThemeService', () => {
   beforeEach(() => localStorage.removeItem('theme'));
 
-  it('cycles system -> light -> dark -> system, persisting explicit choices', () => {
+  it('defaults to dark and cycles dark -> light -> system -> dark, persisting the choice', () => {
     const service = TestBed.inject(ThemeService);
-    expect(service.mode()).toBe('system');
+    expect(service.mode()).toBe('dark');
+    expect(document.documentElement.dataset['theme']).toBe('dark');
 
     service.cycle();
     expect(service.mode()).toBe('light');
@@ -14,11 +15,11 @@ describe('ThemeService', () => {
     expect(localStorage.getItem('theme')).toBe('light');
 
     service.cycle();
-    expect(document.documentElement.dataset['theme']).toBe('dark');
-    expect(localStorage.getItem('theme')).toBe('dark');
+    expect(service.mode()).toBe('system');
+    expect(localStorage.getItem('theme')).toBe('system');
 
     service.cycle();
-    expect(service.mode()).toBe('system');
-    expect(localStorage.getItem('theme')).toBeNull();
+    expect(service.mode()).toBe('dark');
+    expect(localStorage.getItem('theme')).toBe('dark');
   });
 });

@@ -18,7 +18,7 @@ import { RevealDirective } from '../directives/reveal.directive';
   `,
   styles: `
     .section-header {
-      margin-bottom: clamp(2.5rem, 6vw, 4rem);
+      margin-bottom: clamp(2rem, 4vw, 3rem);
       text-align: center;
     }
     .section-header__code {

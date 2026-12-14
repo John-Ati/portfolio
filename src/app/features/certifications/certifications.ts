@@ -22,6 +22,16 @@ export class Certifications {
     return filter === 'all' ? COURSES : COURSES.filter((course) => course.area === filter);
   });
   protected readonly total = COURSES.length;
+  protected readonly areaLabels: Readonly<Record<Course['area'], string>> = {
+    frontend: 'Frontend',
+    backend: 'Backend',
+    ai: 'IA y automatización',
+    tools: 'Herramientas',
+  };
+
+  protected isImage(file: string): boolean {
+    return /\.(webp|avif|png|jpe?g)$/i.test(file);
+  }
 
   protected certificateFor(course: Course): string | null {
     return this.config.assets.certificates[course.id] ?? null;

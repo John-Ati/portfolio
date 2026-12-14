@@ -2,7 +2,7 @@
   <nav class="navbar__inner container" aria-label="Principal">
     <a
       class="brand"
-      href="#inicio"
+      href="/"
       (click)="navigate($event, 'inicio')"
       aria-label="John Ati, ir al inicio"
     >
@@ -37,7 +37,7 @@
         <li>
           <a
             class="menu__link"
-            [href]="'#' + item.id"
+            [href]="urlOf(item.id)"
             [attr.aria-current]="activeId() === item.id ? 'true' : null"
             (click)="navigate($event, item.id)"
           >

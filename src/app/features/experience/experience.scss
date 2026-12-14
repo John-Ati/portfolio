@@ -128,29 +128,24 @@
   }
 }
 
-.assignment {
-  margin-top: 1rem;
-  padding: 0.9rem 1rem;
+.job__context {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.8rem;
   border-left: 2px solid var(--accent);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
 
-  &__title {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 0.8rem;
-    color: var(--text);
-    font-size: 0.82rem;
-  }
-
-  &__period {
-    color: var(--accent);
-  }
-
-  &__text {
-    margin-top: 0.35rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
+@media (min-width: 1024px) {
+  .job__highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
   }
 }
 

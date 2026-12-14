@@ -1,6 +1,7 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE_CONFIG } from '../config/site-config';
+import type { NavItem } from '../navigation';
 import { EDUCATION } from '../../data/career.data';
 import { PROFILE } from '../../data/profile.data';
 
@@ -12,10 +13,12 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly config = inject(SITE_CONFIG);
 
-  apply(): void {
-    const pageTitle = `${PROFILE.fullName} | ${PROFILE.title} · ${this.config.currentRole}`;
+  /** @param section Section shown by the current route; the home section uses the base title. */
+  apply(section?: NavItem): void {
+    const baseTitle = `${PROFILE.fullName} | ${PROFILE.title} · ${this.config.currentRole}`;
+    const pageTitle = section?.path ? `${section.label} | ${PROFILE.fullName}` : baseTitle;
     const description = PROFILE.headline;
-    const url = this.config.siteUrl ? `${this.config.siteUrl}/` : null;
+    const url = this.config.siteUrl ? `${this.config.siteUrl}/${section?.path ?? ''}` : null;
     const image =
       this.config.siteUrl && this.config.assets.profilePhoto
         ? `${this.config.siteUrl}/${this.config.assets.profilePhoto}`

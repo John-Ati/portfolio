@@ -8,7 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { NAV_ITEMS } from '../../core/navigation';
+import { NAV_ITEMS, sectionUrl } from '../../core/navigation';
 import { ScrollService } from '../../core/services/scroll.service';
 import { ThemeService, type ThemeMode } from '../../core/services/theme.service';
 import { UiIcon } from '../../shared/ui/ui-icon';
@@ -58,7 +58,9 @@ export class Navbar {
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) this.activeId.set(entry.target.id);
+            if (!entry.isIntersecting) continue;
+            this.activeId.set(entry.target.id);
+            this.scroll.syncUrl(entry.target.id);
           }
         },
         { rootMargin: '-35% 0px -60% 0px' },
@@ -76,6 +78,8 @@ export class Navbar {
       });
     });
   }
+
+  protected readonly urlOf = sectionUrl;
 
   protected navigate(event: Event, id: string): void {
     event.preventDefault();

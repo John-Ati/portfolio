@@ -19,7 +19,7 @@ const VIAMATICA_CONTEXT = 'Viamatica';
 export const PROJECTS: readonly Project[] = [
   {
     id: 'contact-center-api',
-    name: 'API de Contact Center omnicanal',
+    name: 'Plataforma de integración omnicanal para contact center',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
@@ -49,13 +49,13 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'asurito-smart-sales',
-    name: 'Asurito Smart Sales',
+    name: 'Microservicio de ventas y cotización de seguros',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
     categories: ['backend', 'integration'],
     summary:
-      'Microservicio de la plataforma Neocore que enriquece leads del CRM, genera cotizaciones de seguro vehicular y registra resúmenes postinteracción.',
+      'Microservicio de la plataforma comercial que enriquece leads del CRM, genera cotizaciones de seguro vehicular y registra resúmenes postinteracción.',
     goal: 'Completar los datos de los leads del CRM, cotizarlos y registrar el resultado de cada llamada en el módulo de calidad.',
     role: 'Creé el microservicio y diseñé su dominio, puertos, casos de uso y adaptadores.',
     highlights: [
@@ -80,7 +80,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'surone-quality-ai',
-    name: 'Workflow de calidad SurOne',
+    name: 'Control de calidad de llamadas con IA',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
@@ -109,14 +109,14 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'asurito-lead-agent',
-    name: 'Agente de precalificación de leads',
+    name: 'Agente conversacional de precalificación de clientes',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
     categories: ['ai'],
     proofOfConcept: true,
     summary:
-      'Agente conversacional de Asurito Smart Sales que precalifica y precotiza leads del seguro vehicular SurOne antes de derivarlos a un asesor.',
+      'Agente conversacional de la plataforma comercial que precalifica y precotiza leads de seguro vehicular antes de derivarlos a un asesor.',
     goal: 'Precalificar y precotizar leads antes de derivarlos a un asesor comercial.',
     role: 'Construí la prueba de concepto, la expuse por API y elaboré el informe técnico.',
     highlights: [
@@ -130,13 +130,13 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'neocore-microfrontends',
-    name: 'Modernización de microfrontends Neocore',
+    name: 'Modernización de arquitectura de microfrontends',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
     categories: ['frontend'],
     summary:
-      'Actualización de los microfrontends de la plataforma Neocore y de su librería de componentes compartidos.',
+      'Actualización de los microfrontends del portal corporativo y de su librería de componentes compartidos.',
     goal: 'Actualizar los microfrontends desde Angular 17, Webpack Module Federation y Karma hacia Angular 22, Native Federation y Vitest.',
     role: 'Migración versión por versión y desarrollo de componentes de la librería compartida.',
     highlights: [
@@ -158,7 +158,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'zoho-genesys-integration',
-    name: 'Integración Zoho CRM – Genesys Cloud',
+    name: 'Middleware de integración CRM – contact center',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
@@ -177,7 +177,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'onboarding-forms',
-    name: 'Formularios de vinculación',
+    name: 'Sistema de registro de clientes y proveedores',
     client: 'Aseguradora del Sur',
     context: CITYTECH_CONTEXT,
     period: CITYTECH_PERIOD,
@@ -196,7 +196,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'sellout',
-    name: 'Sellout – módulo de seguridad',
+    name: 'Módulo de seguridad con microfrontends',
     client: 'Sellout',
     context: VIAMATICA_CONTEXT,
     period: null,
@@ -210,7 +210,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'vui',
-    name: 'Ventanilla Única (VUI)',
+    name: 'Plataforma web con CMS y mapas interactivos',
     client: 'Ventanilla Única',
     context: VIAMATICA_CONTEXT,
     period: null,
@@ -224,7 +224,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'rsa',
-    name: 'Portal RSA',
+    name: 'Portal de gestión de solicitudes y dashboards',
     client: 'RSA',
     context: VIAMATICA_CONTEXT,
     period: null,
@@ -242,7 +242,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'promarisco',
-    name: 'Promarisco – gestión de seguridad',
+    name: 'Plataforma de gestión de solicitudes de seguridad',
     client: 'Promarisco',
     context: VIAMATICA_CONTEXT,
     period: null,

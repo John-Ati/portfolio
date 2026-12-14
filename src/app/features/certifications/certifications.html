@@ -21,31 +21,49 @@
           </button>
         }
       </div>
-      <p class="toolbar__count mono">cursos: {{ courses().length }} / {{ total }}</p>
+      <p class="toolbar__count mono">{{ courses().length }} de {{ total }} cursos</p>
     </div>
 
     <ul class="courses" role="list" aria-live="polite">
-      @for (course of courses(); track course.id; let i = $index) {
-        <li class="course panel">
-          <header class="course__head mono">
-            <span>CURSO_{{ i + 1 < 10 ? '0' : '' }}{{ i + 1 }}</span>
-            <time>{{ course.date }}</time>
-          </header>
-          <span class="course__icon" aria-hidden="true"
-            ><app-ui-icon name="award" [size]="22"
-          /></span>
-          <h3 class="course__name">{{ course.name }}</h3>
-          <p class="course__provider mono">{{ course.provider ?? 'Plataforma no especificada' }}</p>
-          <ul class="course__topics" role="list" aria-label="Temas">
-            @for (topic of course.topics; track topic) {
-              <li class="chip">{{ topic }}</li>
+      @for (course of courses(); track course.id) {
+        @let file = certificateFor(course);
+        <li class="credential">
+          <div class="credential__preview" [attr.data-area]="course.area">
+            @if (file && isImage(file)) {
+              <img
+                class="credential__image"
+                [src]="file"
+                [alt]="'Certificado de ' + course.name"
+                loading="lazy"
+                decoding="async"
+              />
+            } @else {
+              <div class="credential__placeholder" aria-hidden="true">
+                <app-ui-icon name="award" [size]="34" />
+                <span class="mono">certificado</span>
+              </div>
             }
-          </ul>
-          @if (certificateFor(course); as file) {
-            <footer class="course__footer">
-              <a class="btn btn--ghost course__link" [href]="file" target="_blank" rel="noopener">
-                <app-ui-icon name="external" [size]="16" />
-                Ver_certificado
+            <span class="credential__area mono">{{ areaLabels[course.area] }}</span>
+          </div>
+
+          <div class="credential__body">
+            <p class="credential__meta mono">
+              <span>{{ course.provider ?? 'Curso en línea' }}</span>
+              <time>{{ course.date }}</time>
+            </p>
+            <h3 class="credential__name">{{ course.name }}</h3>
+            <ul class="credential__topics" role="list" aria-label="Temas">
+              @for (topic of course.topics; track topic) {
+                <li class="chip">{{ topic }}</li>
+              }
+            </ul>
+          </div>
+
+          @if (file) {
+            <footer class="credential__footer">
+              <a class="credential__link" [href]="file" target="_blank" rel="noopener">
+                <app-ui-icon name="external" [size]="15" />
+                Ver certificado
                 <span class="visually-hidden"
                   >de {{ course.name }} (se abre en una pestaña nueva)</span
                 >

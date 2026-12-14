@@ -2,11 +2,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { EDUCATION } from '../../data/career.data';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
-import { UiIcon } from '../../shared/ui/ui-icon';
 
 @Component({
   selector: 'app-education',
-  imports: [SectionHeader, RevealDirective, UiIcon],
+  imports: [SectionHeader, RevealDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section id="formacion" class="section" aria-labelledby="education-title">
@@ -20,18 +19,36 @@ import { UiIcon } from '../../shared/ui/ui-icon';
         />
         <ul class="education" role="list">
           @for (item of education; track item.id) {
-            <li class="degree panel" appReveal>
-              <span class="degree__icon" aria-hidden="true"
-                ><app-ui-icon name="graduation" [size]="26"
-              /></span>
-              <p class="degree__status mono" [class.degree__status--progress]="item.inProgress">
-                {{ item.status }}
-              </p>
-              <h3 class="degree__name">{{ item.degree }}</h3>
-              <p class="degree__institution">{{ item.institution }}</p>
-              @if (item.detail) {
-                <p class="degree__detail mono">{{ item.detail }}</p>
-              }
+            <li class="degree" appReveal>
+              <span class="degree__seal mono" aria-hidden="true">{{ item.acronym }}</span>
+              <div class="degree__body">
+                <p class="degree__tags mono">
+                  <span class="degree__level">{{ item.level }}</span>
+                  <span class="degree__status" [class.degree__status--progress]="item.inProgress">
+                    {{ item.inProgress ? '● En curso' : '✓ Titulado' }}
+                  </span>
+                </p>
+                <h3 class="degree__name">{{ item.degree }}</h3>
+                <p class="degree__institution">{{ item.institution }}</p>
+                @if (!item.inProgress) {
+                  <p class="degree__detail">{{ item.status }}</p>
+                }
+                @if (item.progress; as progress) {
+                  <div class="degree__progress">
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      [attr.aria-valuenow]="progress.done"
+                      aria-valuemin="0"
+                      [attr.aria-valuemax]="progress.total"
+                      [attr.aria-label]="'Avance de ' + item.degree"
+                    >
+                      <span [style.width.%]="(progress.done / progress.total) * 100"></span>
+                    </div>
+                    <p class="degree__detail mono">{{ item.detail }}</p>
+                  </div>
+                }
+              </div>
             </li>
           }
         </ul>
@@ -42,58 +59,107 @@ import { UiIcon } from '../../shared/ui/ui-icon';
     .education {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
       list-style: none;
     }
     .degree {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      padding: clamp(1.3rem, 3vw, 2rem);
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem;
+      overflow: hidden;
+      padding: clamp(1.25rem, 2.5vw, 1.75rem);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--panel-shadow);
       transition:
         border-color 0.25s,
         transform 0.25s var(--ease);
     }
+    .degree::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: var(--accent);
+    }
     .degree:hover {
       border-color: var(--border-strong);
-      transform: translateY(-4px);
+      transform: translateY(-3px);
     }
-    .degree__icon {
+    .degree__seal {
       display: grid;
       place-items: center;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 0.5rem;
+      width: 64px;
+      height: 64px;
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       background: var(--accent-soft);
       color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .degree__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+    .degree__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .degree__level {
+      color: var(--text-dim);
     }
     .degree__status {
-      align-self: flex-start;
-      padding: 0.15rem 0.6rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
       color: var(--accent);
-      font-size: 0.72rem;
     }
     .degree__status--progress {
-      border-color: rgb(92 200 255 / 45%);
       color: var(--info);
     }
     .degree__name {
-      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+      font-size: clamp(1.1rem, 1.8vw, 1.3rem);
       line-height: 1.3;
     }
     .degree__institution {
       color: var(--text-muted);
+      font-weight: 600;
     }
     .degree__detail {
       color: var(--text-dim);
-      font-size: 0.78rem;
+      font-size: 0.85rem;
     }
-    @media (max-width: 760px) {
+    .degree__progress {
+      display: grid;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+    .progress {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: var(--surface-2);
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--info), var(--accent));
+    }
+    @media (max-width: 900px) {
       .education {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 420px) {
+      .degree {
         grid-template-columns: 1fr;
       }
     }

@@ -61,16 +61,11 @@ export interface Project {
   readonly demoUrl?: string;
 }
 
-export interface Assignment {
-  readonly company: string;
-  readonly client: string;
-  readonly period: string;
-  readonly description: string;
-}
-
 export interface Experience {
   readonly id: string;
   readonly company: string;
+  /** Assignment or kind of work during this stage, shown under the company. */
+  readonly context?: string;
   readonly role: string;
   readonly start: string;
   readonly end: string;
@@ -78,7 +73,6 @@ export interface Experience {
   readonly current: boolean;
   readonly summary: string;
   readonly highlights: readonly string[];
-  readonly assignments: readonly Assignment[];
   readonly tags: readonly string[];
 }
 
@@ -88,7 +82,13 @@ export interface Education {
   readonly degree: string;
   readonly status: string;
   readonly inProgress: boolean;
+  /** Academic level shown as a label, e.g. "Pregrado". */
+  readonly level: string;
+  /** Short institution name used as its monogram. */
+  readonly acronym: string;
   readonly detail?: string;
+  /** Approved and total modules, for programs in progress. */
+  readonly progress?: { readonly done: number; readonly total: number };
 }
 
 export type CourseArea = 'frontend' | 'backend' | 'ai' | 'tools';

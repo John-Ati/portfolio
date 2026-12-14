@@ -9,6 +9,7 @@ import { focusTab, nextTabIndex } from '../../shared/utils/tab-keyboard';
 
 interface TerminalTab {
   readonly id: string;
+  readonly label: string;
   readonly command: string;
   readonly lines: readonly { readonly key: string; readonly value: string }[];
 }
@@ -26,8 +27,9 @@ export class About {
 
   protected readonly tabs: readonly TerminalTab[] = [
     {
-      id: 'whoami',
-      command: 'whoami --verbose',
+      id: 'perfil',
+      label: 'perfil',
+      command: 'cat perfil.md',
       lines: [
         { key: 'nombre', value: PROFILE.fullName },
         { key: 'título', value: PROFILE.title },
@@ -38,20 +40,22 @@ export class About {
       ],
     },
     {
-      id: 'stack',
-      command: 'stack --summary',
+      id: 'tecnologias',
+      label: 'tecnologías',
+      command: 'ls tecnologias/',
       lines: [
-        { key: 'frontend', value: 'Angular · TypeScript · Native Federation' },
-        { key: 'backend', value: '.NET 8 · NestJS · Node.js · FastAPI' },
+        { key: 'frontend', value: 'Angular · TypeScript · JavaScript · microfrontends' },
+        { key: 'backend', value: '.NET · NestJS · Node.js · Python' },
         { key: 'datos', value: 'Oracle · PostgreSQL · MongoDB' },
-        { key: 'mensajería', value: 'Apache Kafka' },
-        { key: 'ia', value: 'n8n · OpenAI · pgvector · Claude Code' },
+        { key: 'integración', value: 'APIs REST · Apache Kafka · CRM · contact center' },
+        { key: 'ia', value: 'n8n · OpenAI · agentes · búsqueda vectorial' },
         { key: 'devops', value: 'Git · GitLab CI/CD · Docker' },
       ],
     },
     {
-      id: 'education',
-      command: 'cat formacion.txt',
+      id: 'formacion',
+      label: 'formación',
+      command: 'cat formacion.md',
       lines: EDUCATION.map((item) => ({
         key: item.inProgress ? 'en curso' : 'título',
         value: `${item.degree} — ${item.institution}`,

@@ -134,7 +134,7 @@ export class TechSphere {
 
     const draw = () => {
       if (!width || !height) return;
-      const radius = Math.min(width, height) * 0.36;
+      const radius = Math.min(width, height) * (width < 480 ? 0.38 : 0.36);
       const cx = width / 2;
       const cy = height / 2;
       const depth = 2.6;

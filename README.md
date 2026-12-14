@@ -35,14 +35,14 @@ npm run preview        # serves the built site locally
 
 Every value is **public**: it ends up in the website. Never put passwords or API keys here.
 
-| Variable          | Purpose                                                        |
-| ----------------- | -------------------------------------------------------------- |
+| Variable          | Purpose                                                          |
+| ----------------- | ---------------------------------------------------------------- |
 | `SITE_URL`        | Final https URL. Enables canonical link, Open Graph URL, sitemap |
-| `CONTACT_EMAIL`   | Contact email (mailto link and copy button)                    |
-| `GITHUB_URL`      | GitHub profile (https)                                         |
-| `LINKEDIN_URL`    | LinkedIn profile (https)                                       |
-| `VIAMATICA_ROLE`  | Current position title (must match the employment certificate) |
-| `VIAMATICA_START` | Start date of the current position, e.g. `Junio 2023`          |
+| `CONTACT_EMAIL`   | Contact email (mailto link and copy button)                      |
+| `GITHUB_URL`      | GitHub profile (https)                                           |
+| `LINKEDIN_URL`    | LinkedIn profile (https)                                         |
+| `VIAMATICA_ROLE`  | Current position title (must match the employment certificate)   |
+| `VIAMATICA_START` | Start date of the current position, e.g. `Junio 2023`            |
 
 Empty or invalid values hide the related link instead of showing a broken one. The build prints
 a warning for each one.
@@ -51,12 +51,12 @@ a warning for each one.
 
 The build detects these files automatically. Missing files are simply not shown.
 
-| File                                          | Where it appears                      |
-| --------------------------------------------- | ------------------------------------- |
-| `images/profile.webp` (or `.jpg`, `.png`)     | "Sobre mí" photo and Open Graph image |
-| `cv/john-ati-heras-cv.pdf`                    | "Descargar CV" button in the hero     |
+| File                                          | Where it appears                       |
+| --------------------------------------------- | -------------------------------------- |
+| `images/profile.webp` (or `.jpg`, `.png`)     | "Sobre mí" photo and Open Graph image  |
+| `cv/john-ati-heras-cv.pdf`                    | "Descargar CV" button in the hero      |
 | `certificates/<course-id>.pdf` (or image)     | "Ver certificado" button on the course |
-| `projects/<project-id>.webp` (or `.jpg/.png`) | Screenshot in the project detail      |
+| `projects/<project-id>.webp` (or `.jpg/.png`) | Screenshot in the project detail       |
 
 Course ids: `n8n-automation`, `csharp-dotnet`, `angular-pro-2025`, `nodejs`, `angular-zoneless`,
 `git-fundamentals`, `react`, `typescript-intro`.
@@ -72,13 +72,13 @@ for screenshots and 400 x 400 px for the profile photo.
 
 Content is separated from the components. Edit these files and rebuild:
 
-| File                                | Content                                         |
-| ----------------------------------- | ----------------------------------------------- |
-| `src/app/data/profile.data.ts`      | Name, headline, "Sobre mí" text, pillars        |
-| `src/app/data/skills.data.ts`       | Technologies by category and their evidence     |
-| `src/app/data/projects.data.ts`     | Projects, filters, links                        |
-| `src/app/data/career.data.ts`       | Experience, education and courses               |
-| `src/app/core/icons/tech-icons.ts`  | Brand icons available to the skills and sphere  |
+| File                               | Content                                        |
+| ---------------------------------- | ---------------------------------------------- |
+| `src/app/data/profile.data.ts`     | Name, headline, "Sobre mí" text, pillars       |
+| `src/app/data/skills.data.ts`      | Technologies by category and their evidence    |
+| `src/app/data/projects.data.ts`    | Projects, filters, links                       |
+| `src/app/data/career.data.ts`      | Experience, education and courses              |
+| `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere |
 
 Skills use `evidence: 'professional' | 'academic'`. There are no percentages or proficiency
 levels on purpose. To add a public project, fill `repoUrl` and/or `demoUrl` (https only).
@@ -95,6 +95,19 @@ src/app/
 scripts/      generate-config.mjs (reads .env, detects assets, writes robots/sitemap)
 ```
 
+## Routes
+
+The portfolio is a single page with one clean URL per section: `/`, `/sobre-mi`, `/tecnologias`,
+`/proyectos`, `/experiencia`, `/formacion`, `/cursos` and `/contacto`.
+
+- Every route lazy loads the same page component (`loadComponent`) and opens it at its section.
+- Scrolling or using the menu updates the address bar with `Location.replaceState`, without
+  re-creating the page. No URL fragments (`#`) are used.
+- Each route is prerendered as its own HTML file with its own title and canonical URL, and is listed
+  in `sitemap.xml`.
+- To add a section, add it to `NAV_ITEMS` in `src/app/core/navigation.ts` and to `SECTION_PATHS` in
+  `scripts/generate-config.mjs`.
+
 ## Deploying to Vercel
 
 1. Push the repository to GitHub/GitLab and import it in Vercel.
@@ -106,13 +119,27 @@ scripts/      generate-config.mjs (reads .env, detects assets, writes robots/sit
 
 Any static host works as well: upload the contents of `dist/portfolio/browser`.
 
+## Roadmap
+
+Ideas planned for later versions (not implemented yet):
+
+- **Live mini demos of the professional projects**, built with fictitious data and no client code or
+  names, so visitors can try the concepts instead of only reading about them. Candidates:
+  - Omnichannel contact center integration: a simulated CRM → contact center flow (campaigns, contact
+    upload, message status) with a visual event timeline.
+  - AI call quality review: upload or pick a sample transcript and see a weighted quality score.
+  - Lead pre-qualification chat agent with a mocked knowledge base.
+- Each demo would live under its own lazy-loaded route (for example `/demos/omnicanal`) and be linked
+  from the matching project in the projects inspector.
+- Certificate images for every course (see _Files you add_).
+
 ## Accessibility and performance notes
 
 - Skip link, keyboard-navigable tabs (arrow keys, Home, End), focus styles, ARIA labels.
 - `prefers-reduced-motion` stops the typing effect, the sphere auto-rotation and transitions.
 - The 3D sphere is a dependency-free canvas that pauses when off-screen or in a hidden tab.
 - Every section is prerendered (good for SEO); below-the-fold JavaScript hydrates on viewport.
-- Light / dark / system theme toggle, saved in `localStorage` and applied before first paint.
+- Dark theme by default, with a light / system toggle saved in `localStorage` and applied before first paint.
   Colors live in CSS custom properties in `src/styles.scss` (`:root` dark, `[data-theme="light"]`).
 - Fonts are self-hosted (`@fontsource`: Plus Jakarta Sans, JetBrains Mono, OFL); brand icons come
   from Simple Icons (CC0).

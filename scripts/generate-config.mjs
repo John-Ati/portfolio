@@ -96,10 +96,22 @@ const robots = siteUrl
   ? `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`
   : 'User-agent: *\nAllow: /\n';
 writeFileSync(join(root, 'public', 'robots.txt'), robots);
+// Section routes; keep in sync with NAV_ITEMS in src/app/core/navigation.ts.
+const SECTION_PATHS = [
+  '',
+  'sobre-mi',
+  'tecnologias',
+  'proyectos',
+  'experiencia',
+  'formacion',
+  'cursos',
+  'contacto',
+];
 if (siteUrl) {
+  const urls = SECTION_PATHS.map((path) => `  <url><loc>${siteUrl}/${path}</loc></url>`).join('\n');
   writeFileSync(
     join(root, 'public', 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${siteUrl}/</loc></url>\n</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   );
 } else {
   rmSync(join(root, 'public', 'sitemap.xml'), { force: true });

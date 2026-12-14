@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { NAV_ITEMS } from '../../core/navigation';
+import { NAV_ITEMS, sectionUrl } from '../../core/navigation';
 import { ScrollService } from '../../core/services/scroll.service';
 import { PROFILE } from '../../data/profile.data';
 import { UiIcon } from '../../shared/ui/ui-icon';
@@ -18,6 +18,7 @@ export class Footer {
   protected readonly profile = PROFILE;
   protected readonly items = NAV_ITEMS;
   protected readonly year = new Date().getFullYear();
+  protected readonly urlOf = sectionUrl;
 
   protected navigate(event: Event, id: string): void {
     event.preventDefault();

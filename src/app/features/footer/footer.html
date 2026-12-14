@@ -13,7 +13,7 @@
       <ul role="list">
         @for (item of items; track item.id) {
           <li>
-            <a [href]="'#' + item.id" (click)="navigate($event, item.id)">{{ item.label }}</a>
+            <a [href]="urlOf(item.id)" (click)="navigate($event, item.id)">{{ item.label }}</a>
           </li>
         }
       </ul>
@@ -52,7 +52,7 @@
         </li>
       }
       <li>
-        <a href="#inicio" aria-label="Volver al inicio" (click)="navigate($event, 'inicio')">
+        <a href="/" aria-label="Volver al inicio" (click)="navigate($event, 'inicio')">
           <app-ui-icon name="arrowUp" [size]="20" />
         </a>
       </li>
