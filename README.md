@@ -107,6 +107,15 @@ The portfolio is a single page with one clean URL per section: `/`, `/sobre-mi`,
 - To add a section, add it to `NAV_ITEMS` in `src/app/core/navigation.ts` and to `SECTION_PATHS` in
   `scripts/generate-config.mjs`.
 
+## Deploying to Cloudflare Pages
+
+1. In Cloudflare: _Workers & Pages → Create → Pages → Connect to Git_ and pick this repository.
+2. Build settings: framework preset _None_, build command `npm run build`,
+   output directory `dist/portfolio/browser`. `.node-version` selects Node 24.
+3. Add the same variables as in `.env` under _Environment variables_
+   (`SITE_URL` must be the final `*.pages.dev` or custom domain URL).
+4. `public/_headers` adds the security and cache headers. Every push to `main` redeploys.
+
 ## Deploying to Vercel
 
 1. Push the repository to GitHub/GitLab and import it in Vercel.
