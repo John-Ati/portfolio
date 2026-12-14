@@ -9,8 +9,8 @@ import {
 import { SITE_CONFIG } from '../../core/config/site-config';
 import { MotionService } from '../../core/services/motion.service';
 import { ScrollService } from '../../core/services/scroll.service';
-import { PROFILE } from '../../data/profile.data';
-import { SKILL_CATEGORIES } from '../../data/skills.data';
+import { PORTFOLIO_CONTENT } from '../../core/content/portfolio-content';
+import type { SkillCategory } from '../../models/portfolio.models';
 import { TechSphere, type SphereItem } from '../../shared/ui/tech-sphere';
 import { UiIcon } from '../../shared/ui/ui-icon';
 
@@ -26,10 +26,15 @@ export class Hero {
   private readonly motion = inject(MotionService);
   private readonly scroll = inject(ScrollService);
 
-  protected readonly profile = PROFILE;
-  protected readonly roles = [PROFILE.title, this.config.currentRole, ...PROFILE.heroRoles];
+  private readonly content = inject(PORTFOLIO_CONTENT);
+  protected readonly profile = this.content.profile;
+  protected readonly roles = [
+    this.profile.title,
+    this.config.currentRole,
+    ...this.profile.heroRoles,
+  ];
   protected readonly typed = signal(this.roles[0]);
-  protected readonly sphereItems: readonly SphereItem[] = uniqueSphereItems();
+  protected readonly sphereItems: readonly SphereItem[] = uniqueSphereItems(this.content.skills);
 
   constructor() {
     const destroyRef = inject(DestroyRef);
@@ -75,10 +80,10 @@ export class Hero {
   }
 }
 
-function uniqueSphereItems(): SphereItem[] {
+function uniqueSphereItems(categories: readonly SkillCategory[]): SphereItem[] {
   const seen = new Set<string>();
   const items: SphereItem[] = [];
-  for (const category of SKILL_CATEGORIES) {
+  for (const category of categories) {
     for (const skill of category.skills) {
       if (!skill.sphere || seen.has(skill.name)) continue;
       seen.add(skill.name);

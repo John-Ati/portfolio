@@ -48,7 +48,17 @@
 
           <div class="credential__body">
             <p class="credential__meta mono">
-              <span>{{ course.provider ?? 'Curso en línea' }}</span>
+              <span class="credential__provider">
+                @if (course.provider === 'Udemy') {
+                  <app-tech-icon
+                    name="Udemy"
+                    iconKey="udemy"
+                    [size]="14"
+                    class="credential__provider-icon"
+                  />
+                }
+                {{ course.provider ?? 'Curso en línea' }}
+              </span>
               <time>{{ course.date }}</time>
             </p>
             <h3 class="credential__name">{{ course.name }}</h3>

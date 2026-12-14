@@ -121,7 +121,7 @@ export const PROJECTS: readonly Project[] = [
     role: 'Construí la prueba de concepto, la expuse por API y elaboré el informe técnico.',
     highlights: [
       'Agente en n8n con memoria conversacional en PostgreSQL.',
-      'Bases de conocimiento vectoriales con pgvector.',
+      'RAG: el agente responde consultando bases de conocimiento vectoriales en pgvector.',
       'Exposición mediante webhooks y despliegue en el ambiente de calidad.',
       'Informe técnico de implementación y estimación de las fases siguientes.',
     ],

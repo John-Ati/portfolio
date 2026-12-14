@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { PROFILE } from '../../data/profile.data';
+import { PORTFOLIO_CONTENT } from '../../core/content/portfolio-content';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
 import { UiIcon } from '../../shared/ui/ui-icon';
@@ -18,7 +18,7 @@ import { UiIcon } from '../../shared/ui/ui-icon';
 })
 export class Contact {
   protected readonly config = inject(SITE_CONFIG);
-  protected readonly profile = PROFILE;
+  protected readonly profile = inject(PORTFOLIO_CONTENT).profile;
   protected readonly copyStatus = signal<'idle' | 'copied' | 'failed'>('idle');
   private resetTimer: ReturnType<typeof setTimeout> | undefined;
 

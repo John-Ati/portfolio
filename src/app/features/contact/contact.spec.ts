@@ -10,7 +10,13 @@ const baseConfig: SiteConfig = {
   linkedinUrl: null,
   currentRole: 'Desarrollador Full Stack',
   currentRoleStart: 'Junio 2023',
-  assets: { profilePhoto: null, cv: null, certificates: {}, projectImages: {} },
+  assets: {
+    profilePhoto: null,
+    cv: null,
+    certificates: {},
+    projectImages: {},
+    institutionLogos: {},
+  },
 };
 
 function render(config: Partial<SiteConfig>): HTMLElement {

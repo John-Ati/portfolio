@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { EDUCATION } from '../../data/career.data';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { SITE_CONFIG } from '../../core/config/site-config';
+import { PORTFOLIO_CONTENT } from '../../core/content/portfolio-content';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
 
@@ -20,7 +21,18 @@ import { SectionHeader } from '../../shared/ui/section-header';
         <ul class="education" role="list">
           @for (item of education; track item.id) {
             <li class="degree" appReveal>
-              <span class="degree__seal mono" aria-hidden="true">{{ item.acronym }}</span>
+              @if (logos[item.id]; as logo) {
+                <img
+                  class="degree__seal degree__seal--logo"
+                  [src]="logo"
+                  [alt]="'Logo de ' + item.institution"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+              } @else {
+                <span class="degree__seal mono" aria-hidden="true">{{ item.acronym }}</span>
+              }
               <div class="degree__body">
                 <p class="degree__tags mono">
                   <span class="degree__level">{{ item.level }}</span>
@@ -101,6 +113,11 @@ import { SectionHeader } from '../../shared/ui/section-header';
       font-weight: 700;
       letter-spacing: 0.04em;
     }
+    .degree__seal--logo {
+      padding: 6px;
+      object-fit: contain;
+      background: #fff;
+    }
     .degree__body {
       display: flex;
       flex-direction: column;
@@ -166,5 +183,6 @@ import { SectionHeader } from '../../shared/ui/section-header';
   `,
 })
 export class EducationSection {
-  protected readonly education = EDUCATION;
+  protected readonly education = inject(PORTFOLIO_CONTENT).education;
+  protected readonly logos = inject(SITE_CONFIG).assets.institutionLogos;
 }

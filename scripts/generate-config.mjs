@@ -90,6 +90,7 @@ const config = {
     cv: cvFiles['john-ati-heras-cv'] ?? null,
     certificates: scanFolder('certificates', CERT_EXT),
     projectImages: scanFolder('projects', IMAGE_EXT),
+    institutionLogos: scanFolder('education', [...IMAGE_EXT, '.svg']),
   },
 };
 

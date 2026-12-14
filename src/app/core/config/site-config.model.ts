@@ -17,4 +17,6 @@ export interface SiteAssets {
   readonly certificates: Readonly<Record<string, string>>;
   /** Screenshot path by project id (file basename). */
   readonly projectImages: Readonly<Record<string, string>>;
+  /** Institution logo path by education id, e.g. "ug" or "unemi" (file basename). */
+  readonly institutionLogos: Readonly<Record<string, string>>;
 }

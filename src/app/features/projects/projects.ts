@@ -11,7 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { PROJECT_FILTERS, PROJECTS } from '../../data/projects.data';
+import { PROJECT_FILTERS } from '../../data/projects.data';
+import { PORTFOLIO_CONTENT } from '../../core/content/portfolio-content';
 import type { Project, ProjectCategory } from '../../models/portfolio.models';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
@@ -38,6 +39,7 @@ export function filterProjects(
 })
 export class Projects {
   private readonly config = inject(SITE_CONFIG);
+  private readonly projects = inject(PORTFOLIO_CONTENT).projects;
   private readonly injector = inject(Injector);
   private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
@@ -45,8 +47,8 @@ export class Projects {
   protected readonly filters = PROJECT_FILTERS;
   protected readonly categoryLabels = CATEGORY_LABELS;
   protected readonly filter = signal<ProjectFilter>('all');
-  protected readonly visible = computed(() => filterProjects(PROJECTS, this.filter()));
-  private readonly selectedId = signal(PROJECTS[0].id);
+  protected readonly visible = computed(() => filterProjects(this.projects, this.filter()));
+  private readonly selectedId = signal(this.projects[0]?.id ?? '');
   protected readonly selected = computed(
     () => this.visible().find((project) => project.id === this.selectedId()) ?? this.visible()[0],
   );

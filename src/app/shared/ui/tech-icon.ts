@@ -8,7 +8,13 @@ import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
   host: { 'aria-hidden': 'true', '[style.--brand]': 'brand()' },
   template: `
     @if (icon(); as data) {
-      <svg viewBox="0 0 24 24" [attr.width]="size()" [attr.height]="size()" focusable="false">
+      <svg
+        viewBox="0 0 24 24"
+        [attr.width]="size()"
+        [attr.height]="size()"
+        [class.line]="data.stroke"
+        focusable="false"
+      >
         <path [attr.d]="data.path" />
       </svg>
     } @else {
@@ -28,6 +34,13 @@ import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
     }
     svg {
       fill: currentColor;
+    }
+    svg.line {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .monogram {
       display: inline-grid;

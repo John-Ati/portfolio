@@ -110,6 +110,17 @@
     font-size: 0.74rem;
   }
 
+  &__provider {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+  }
+
+  &__provider-icon {
+    color: var(--brand);
+  }
+
   &__name {
     font-size: 1.05rem;
     line-height: 1.35;

@@ -44,7 +44,7 @@
 
 .skills__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 0.9rem;
   list-style: none;
 }
@@ -86,6 +86,8 @@
     color: var(--text);
     font-size: 0.85rem;
     line-height: 1.35;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   &__badge {
@@ -203,7 +205,7 @@
 }
 
 .skills__grid--compact {
-  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 0.7rem;
 
   .skill {
@@ -218,10 +220,29 @@
   color: var(--brand, var(--accent));
 }
 
-/* The wave starts when the box scrolls into view (RevealDirective adds .is-visible). */
+/*
+ * The wave starts when the box scrolls into view (RevealDirective adds .is-visible),
+ * then a lighter wave runs again every 10 seconds.
+ */
 .skills.is-visible .skill .skill__icon {
-  animation: icon-wave 0.7s var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 40ms + 150ms);
+  animation:
+    icon-wave 0.7s var(--ease) both,
+    icon-pulse 10s var(--ease) infinite;
+  animation-delay: calc(var(--i, 0) * 40ms + 150ms), calc(var(--i, 0) * 40ms + 10s);
+}
+
+@keyframes icon-pulse {
+  0%,
+  8%,
+  100% {
+    filter: none;
+    transform: scale(1);
+  }
+
+  4% {
+    filter: drop-shadow(0 0 12px var(--brand, var(--accent)));
+    transform: scale(1.15);
+  }
 }
 
 @keyframes icon-wave {

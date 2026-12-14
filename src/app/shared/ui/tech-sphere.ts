@@ -21,7 +21,10 @@ interface SphereNode {
   readonly y: number;
   readonly z: number;
   readonly path: Path2D | null;
+  /** Line icon: stroked instead of filled. */
+  readonly stroke: boolean;
   readonly label: string;
+  readonly name: string;
   readonly neighbors: readonly number[];
 }
 
@@ -52,6 +55,7 @@ const AUTO_SPEED = 0.0032;
   selector: 'app-tech-sphere',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `<canvas #canvas aria-hidden="true"></canvas>
+    <span #tooltip class="tooltip mono" aria-hidden="true" hidden></span>
     <p class="hint mono" aria-hidden="true">// arrastra para girar</p>`,
   styles: `
     :host {
@@ -69,6 +73,21 @@ const AUTO_SPEED = 0.0032;
     canvas:active {
       cursor: grabbing;
     }
+    .tooltip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+      padding: 0.25rem 0.6rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      box-shadow: var(--panel-shadow);
+      color: var(--text);
+      font-size: 0.72rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
     .hint {
       position: absolute;
       right: 0;
@@ -82,6 +101,7 @@ export class TechSphere {
   readonly items = input.required<readonly SphereItem[]>();
 
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
+  private readonly tooltipRef = viewChild.required<ElementRef<HTMLSpanElement>>('tooltip');
   private readonly motion = inject(MotionService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -108,6 +128,22 @@ export class TechSphere {
     let visible = true;
     let frame = 0;
     let time = 0;
+    /** Mouse position in canvas pixels while hovering (null when outside or dragging). */
+    let pointer: { x: number; y: number } | null = null;
+    let hovered = -1;
+    const tooltip = this.tooltipRef().nativeElement;
+
+    const updateTooltip = (index: number, x: number, y: number, size: number) => {
+      if (index < 0) {
+        tooltip.hidden = true;
+        hovered = -1;
+        return;
+      }
+      if (index !== hovered) tooltip.textContent = nodes[index].name;
+      hovered = index;
+      tooltip.hidden = false;
+      tooltip.style.transform = `translate(-50%, -100%) translate(${x}px, ${y - size}px)`;
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
@@ -201,6 +237,21 @@ export class TechSphere {
 
       // Icons.
       const baseSize = Math.max(18, radius * 0.17);
+
+      // Hover: the front-most icon under the pointer shows its name.
+      let hit = -1;
+      let hitPoint: Projected | null = null;
+      if (pointer && !dragging) {
+        for (const point of projected) {
+          const reach = baseSize * point.scale * 0.85;
+          if ((point.x - pointer.x) ** 2 + (point.y - pointer.y) ** 2 <= reach * reach) {
+            hit = point.index;
+            hitPoint = point;
+          }
+        }
+      }
+      updateTooltip(hit, hitPoint?.x ?? 0, hitPoint?.y ?? 0, baseSize * (hitPoint?.scale ?? 1));
+      canvas.style.cursor = dragging ? 'grabbing' : hit >= 0 ? 'pointer' : '';
       for (const point of projected) {
         const node = nodes[point.index];
         const front = (point.z + 1) / 2;
@@ -211,8 +262,13 @@ export class TechSphere {
         ctx.arc(point.x, point.y, size * 0.85, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${palette.bg}, ${0.6 + 0.35 * front})`;
         ctx.fill();
-        ctx.strokeStyle = `rgba(${palette.accent}, ${0.15 + 0.45 * front})`;
+        ctx.strokeStyle =
+          point.index === hit
+            ? `rgba(${palette.accent}, 1)`
+            : `rgba(${palette.accent}, ${0.15 + 0.45 * front})`;
+        ctx.lineWidth = point.index === hit ? 2 : 1;
         ctx.stroke();
+        ctx.lineWidth = 1;
 
         ctx.fillStyle =
           front > 0.72 ? `rgba(${palette.text}, ${alpha})` : `rgba(${palette.accent}, ${alpha})`;
@@ -220,7 +276,15 @@ export class TechSphere {
           ctx.save();
           ctx.translate(point.x - size / 2, point.y - size / 2);
           ctx.scale(size / 24, size / 24);
-          ctx.fill(node.path);
+          if (node.stroke) {
+            ctx.strokeStyle = ctx.fillStyle;
+            ctx.lineWidth = 1.8;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.stroke(node.path);
+          } else {
+            ctx.fill(node.path);
+          }
           ctx.restore();
         } else {
           ctx.font = `700 ${Math.round(size * 0.5)}px 'JetBrains Mono Variable', monospace`;
@@ -259,7 +323,13 @@ export class TechSphere {
       schedule();
     };
     const onPointerMove = (event: PointerEvent) => {
-      if (!dragging) return;
+      if (!dragging) {
+        if (event.pointerType !== 'mouse') return;
+        const rect = canvas.getBoundingClientRect();
+        pointer = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        draw();
+        return;
+      }
       velocityY = (event.clientX - lastX) * 0.005;
       velocityX = (event.clientY - lastY) * 0.003;
       lastX = event.clientX;
@@ -268,11 +338,16 @@ export class TechSphere {
     const onPointerUp = () => {
       dragging = false;
     };
+    const onPointerLeave = () => {
+      pointer = null;
+      draw();
+    };
 
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerUp);
+    canvas.addEventListener('pointerleave', onPointerLeave);
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -307,6 +382,7 @@ export class TechSphere {
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
+      canvas.removeEventListener('pointerleave', onPointerLeave);
     });
   }
 }
@@ -335,6 +411,8 @@ function buildNodes(items: readonly SphereItem[]): SphereNode[] {
     return {
       ...points[i],
       path: icon ? new Path2D(icon.path) : null,
+      stroke: !!icon?.stroke,
+      name: item.name,
       label: monogram(item.name),
       neighbors,
     };

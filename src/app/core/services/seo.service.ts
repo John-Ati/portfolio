@@ -2,8 +2,7 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE_CONFIG } from '../config/site-config';
 import type { NavItem } from '../navigation';
-import { EDUCATION } from '../../data/career.data';
-import { PROFILE } from '../../data/profile.data';
+import { PORTFOLIO_CONTENT } from '../content/portfolio-content';
 
 /** Sets title, description, canonical, Open Graph and JSON-LD. Runs during prerender too. */
 @Injectable({ providedIn: 'root' })
@@ -12,9 +11,11 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly config = inject(SITE_CONFIG);
+  private readonly content = inject(PORTFOLIO_CONTENT);
 
   /** @param section Section shown by the current route; the home section uses the base title. */
   apply(section?: NavItem): void {
+    const PROFILE = this.content.profile;
     const baseTitle = `${PROFILE.fullName} | ${PROFILE.title} · ${this.config.currentRole}`;
     const pageTitle = section?.path ? `${section.label} | ${PROFILE.fullName}` : baseTitle;
     const description = PROFILE.headline;
@@ -68,17 +69,19 @@ export class SeoService {
     const data = {
       '@context': 'https://schema.org',
       '@type': 'Person',
-      name: PROFILE.fullName,
+      name: this.content.profile.fullName,
       jobTitle: this.config.currentRole,
-      description: PROFILE.headline,
+      description: this.content.profile.headline,
       ...(url ? { url } : {}),
       ...(sameAs.length ? { sameAs } : {}),
       address: { '@type': 'PostalAddress', addressCountry: 'EC' },
       worksFor: { '@type': 'Organization', name: 'Viamatica S.A.' },
-      alumniOf: EDUCATION.filter((item) => !item.inProgress).map((item) => ({
-        '@type': 'CollegeOrUniversity',
-        name: item.institution,
-      })),
+      alumniOf: this.content.education
+        .filter((item) => !item.inProgress)
+        .map((item) => ({
+          '@type': 'CollegeOrUniversity',
+          name: item.institution,
+        })),
     };
     let script = this.document.getElementById('person-jsonld');
     if (!script) {

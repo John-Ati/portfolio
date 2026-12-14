@@ -1,12 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { COURSES, EDUCATION } from '../../data/career.data';
-import { PROJECTS } from '../../data/projects.data';
-import { SKILL_CATEGORIES } from '../../data/skills.data';
+import { PORTFOLIO_CONTENT, countSkills } from '../../core/content/portfolio-content';
 import { ScrollService } from '../../core/services/scroll.service';
 import { UiIcon } from '../../shared/ui/ui-icon';
-import { PROFILE } from '../../data/profile.data';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
 import { focusTab, nextTabIndex } from '../../shared/utils/tab-keyboard';
@@ -27,17 +24,18 @@ interface TerminalTab {
 })
 export class About {
   protected readonly config = inject(SITE_CONFIG);
-  protected readonly profile = PROFILE;
+  private readonly content = inject(PORTFOLIO_CONTENT);
+  protected readonly profile = this.content.profile;
   private readonly scroll = inject(ScrollService);
 
   /** Figures derived from the portfolio data, so they never drift from the content. */
   protected readonly stats = [
-    { value: PROJECTS.length, label: 'proyectos' },
+    { value: this.content.projects.length, label: 'proyectos' },
     {
-      value: SKILL_CATEGORIES.reduce((total, category) => total + category.skills.length, 0),
+      value: countSkills(this.content.skills),
       label: 'tecnologías',
     },
-    { value: COURSES.length, label: 'cursos' },
+    { value: this.content.courses.length, label: 'cursos' },
   ];
 
   protected readonly tabs: readonly TerminalTab[] = [
@@ -46,12 +44,12 @@ export class About {
       label: 'perfil',
       command: 'cat perfil.md',
       lines: [
-        { key: 'nombre', value: PROFILE.fullName },
-        { key: 'título', value: PROFILE.title },
+        { key: 'nombre', value: this.profile.fullName },
+        { key: 'título', value: this.profile.title },
         { key: 'rol', value: this.config.currentRole },
         { key: 'empresa', value: 'Viamatica S.A.' },
         { key: 'asignación', value: 'Citytech → Aseguradora del Sur' },
-        { key: 'ubicación', value: PROFILE.location },
+        { key: 'ubicación', value: this.profile.location },
       ],
     },
     {
@@ -71,7 +69,7 @@ export class About {
       id: 'formacion',
       label: 'formación',
       command: 'cat formacion.md',
-      lines: EDUCATION.map((item) => ({
+      lines: this.content.education.map((item) => ({
         key: item.inProgress ? 'en curso' : 'título',
         value: `${item.degree} — ${item.institution}`,
       })),
