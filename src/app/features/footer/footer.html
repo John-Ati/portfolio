@@ -1,0 +1,66 @@
+<footer class="footer">
+  <div class="footer__inner container">
+    <div class="footer__brand">
+      <p class="brand">
+        <span class="accent mono">&gt;_</span> john.ati<span class="accent">.dev</span>
+      </p>
+      <p class="footer__tagline">
+        {{ profile.title }} · {{ config.currentRole }} · {{ profile.location }}
+      </p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Secciones">
+      <ul role="list">
+        @for (item of items; track item.id) {
+          <li>
+            <a [href]="urlOf(item.id)" (click)="navigate($event, item.id)">{{ item.label }}</a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <ul class="footer__social" role="list" aria-label="Perfiles y contacto">
+      @if (config.githubUrl; as github) {
+        <li>
+          <a
+            [href]="github"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (se abre en una pestaña nueva)"
+          >
+            <app-ui-icon name="github" [size]="20" />
+          </a>
+        </li>
+      }
+      @if (config.linkedinUrl; as linkedin) {
+        <li>
+          <a
+            [href]="linkedin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (se abre en una pestaña nueva)"
+          >
+            <app-ui-icon name="linkedin" [size]="20" />
+          </a>
+        </li>
+      }
+      @if (config.contactEmail; as email) {
+        <li>
+          <a [href]="'mailto:' + email" aria-label="Enviar un correo">
+            <app-ui-icon name="mail" [size]="20" />
+          </a>
+        </li>
+      }
+      <li>
+        <a href="/" aria-label="Volver al inicio" (click)="navigate($event, 'inicio')">
+          <app-ui-icon name="arrowUp" [size]="20" />
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div class="footer__bottom container mono">
+    <span>© {{ year }} {{ profile.fullName }}</span>
+    <span>Construido con Angular · <span class="accent">status: online</span></span>
+  </div>
+</footer>

@@ -1,0 +1,88 @@
+<section id="skills" class="section" aria-labelledby="skills-title">
+  <div class="container">
+    <app-section-header
+      code="// 02 · stack"
+      title="Mis"
+      highlight="tecnologías"
+      headingId="skills-title"
+      subtitle="Tecnologías que uso en proyectos de cliente, agrupadas por área. Sin porcentajes: solo lo que puedo respaldar con trabajo real."
+    />
+
+    <div class="skills panel" appReveal>
+      <div class="skills__tabs" role="tablist" aria-label="Categorías de tecnologías">
+        @for (tab of tabs; track tab.id; let i = $index) {
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            [id]="'skills-tab-' + tab.id"
+            [attr.aria-selected]="activeIndex() === i"
+            aria-controls="skills-panel"
+            [attr.tabindex]="activeIndex() === i ? 0 : -1"
+            (click)="activeIndex.set(i)"
+            (keydown)="onTabKeydown($event)"
+          >
+            {{ tab.command }}
+          </button>
+        }
+      </div>
+
+      <div
+        id="skills-panel"
+        class="skills__panel"
+        role="tabpanel"
+        [attr.aria-labelledby]="'skills-tab-' + active().id"
+      >
+        <div class="skills__head">
+          <h3>{{ active().label }}</h3>
+          <p>
+            {{ active().description }}
+            @if (showsAll()) {
+              <span class="mono skills__count">{{ totalSkills }} tecnologías</span>
+            }
+          </p>
+        </div>
+
+        <!-- Re-created on every tab change so the color wave plays again. -->
+        @for (tab of [active()]; track tab.id) {
+          @for (group of tab.groups; track group.id; let g = $index) {
+            <section class="skills__group" [attr.aria-label]="group.label">
+              @if (showsAll()) {
+                <h4 class="skills__group-title mono">
+                  <span class="accent">#</span> {{ group.label }}
+                  <span class="skills__group-count">{{ group.skills.length }}</span>
+                </h4>
+              }
+              <ul class="skills__grid" [class.skills__grid--compact]="showsAll()" role="list">
+                @for (skill of group.skills; track skill.name) {
+                  <li
+                    class="skill"
+                    [class.skill--academic]="skill.evidence === 'academic'"
+                    [style.--i]="groupOffsets()[g] + $index"
+                  >
+                    <app-tech-icon
+                      class="skill__icon"
+                      [name]="skill.name"
+                      [iconKey]="skill.icon"
+                      [size]="showsAll() ? 34 : 44"
+                    />
+                    <span class="skill__name">{{ skill.name }}</span>
+                    @if (skill.evidence === 'academic') {
+                      <span class="skill__badge mono">académico</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        }
+
+        <p class="skills__legend mono">
+          <span class="accent">●</span> uso en proyectos de cliente
+          <span class="skills__legend-sep">·</span>
+          <span class="skills__legend-academic">●</span> solo proyectos académicos
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

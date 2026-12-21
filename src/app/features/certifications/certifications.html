@@ -1,0 +1,87 @@
+<section id="cursos" class="section" aria-labelledby="courses-title">
+  <div class="container">
+    <app-section-header
+      code="// 06 · aprendizaje"
+      title="Cursos y"
+      highlight="certificaciones"
+      headingId="courses-title"
+      subtitle="Formación complementaria relacionada con el stack que uso."
+    />
+
+    <div class="toolbar">
+      <div class="tab-list" role="group" aria-label="Filtrar cursos por área">
+        @for (item of filters; track item.id) {
+          <button
+            class="tab"
+            type="button"
+            [attr.aria-pressed]="filter() === item.id"
+            (click)="filter.set(item.id)"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </div>
+      <p class="toolbar__count mono">{{ courses().length }} de {{ total }} cursos</p>
+    </div>
+
+    <ul class="courses" role="list" aria-live="polite">
+      @for (course of courses(); track course.id) {
+        @let file = certificateFor(course);
+        <li class="credential">
+          <div class="credential__preview" [attr.data-area]="course.area">
+            @if (file && isImage(file)) {
+              <img
+                class="credential__image"
+                [src]="file"
+                [alt]="'Certificado de ' + course.name"
+                loading="lazy"
+                decoding="async"
+              />
+            } @else {
+              <div class="credential__placeholder" aria-hidden="true">
+                <app-ui-icon name="award" [size]="34" />
+                <span class="mono">certificado</span>
+              </div>
+            }
+            <span class="credential__area mono">{{ areaLabels[course.area] }}</span>
+          </div>
+
+          <div class="credential__body">
+            <p class="credential__meta mono">
+              <span class="credential__provider">
+                @if (course.provider === 'Udemy') {
+                  <app-tech-icon
+                    name="Udemy"
+                    iconKey="udemy"
+                    [size]="14"
+                    class="credential__provider-icon"
+                  />
+                }
+                {{ course.provider ?? 'Curso en línea' }}
+              </span>
+              <time>{{ course.date }}</time>
+            </p>
+            <h3 class="credential__name">{{ course.name }}</h3>
+            <ul class="credential__topics" role="list" aria-label="Temas">
+              @for (topic of course.topics; track topic) {
+                <li class="chip">{{ topic }}</li>
+              }
+            </ul>
+          </div>
+
+          @if (file) {
+            <footer class="credential__footer">
+              <a class="credential__link" [href]="file" target="_blank" rel="noopener">
+                <app-ui-icon name="external" [size]="15" />
+                Ver certificado
+                <span class="visually-hidden"
+                  >de {{ course.name }} (se abre en una pestaña nueva)</span
+                >
+              </a>
+            </footer>
+          }
+        </li>
+      }
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+<section id="experiencia" class="section" aria-labelledby="experience-title">
+  <div class="container">
+    <app-section-header
+      code="// 04 · trayectoria"
+      title="Mi"
+      highlight="experiencia"
+      headingId="experience-title"
+      subtitle="Trayectoria profesional, de la más reciente a la más antigua."
+    />
+
+    <ol class="timeline" role="list">
+      @for (job of experience; track job.id; let i = $index) {
+        <li class="timeline__item" appReveal>
+          <span
+            class="timeline__node"
+            [class.timeline__node--current]="job.current"
+            aria-hidden="true"
+          ></span>
+
+          <article class="job panel">
+            <header class="job__head">
+              <p class="job__trace mono" aria-hidden="true">
+                trace_0{{ i + 1 }}
+                @if (job.current) {
+                  <span class="job__live">● ACTIVO</span>
+                }
+              </p>
+              <p class="job__period mono">
+                <time>{{ job.start }}</time> – <time>{{ job.end }}</time>
+              </p>
+            </header>
+
+            <h3 class="job__role">{{ job.role }}</h3>
+            <p class="job__company mono">&#64; {{ job.company }} · {{ job.location }}</p>
+            @if (job.context) {
+              <p class="job__context"><span class="accent mono">↳</span> {{ job.context }}</p>
+            }
+            <p class="job__summary">{{ job.summary }}</p>
+
+            <ul class="job__highlights" role="list">
+              @for (item of job.highlights; track $index) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+
+            <ul class="job__tags" role="list" aria-label="Tecnologías">
+              @for (tag of job.tags; track tag) {
+                <li class="chip">{{ tag }}</li>
+              }
+            </ul>
+          </article>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

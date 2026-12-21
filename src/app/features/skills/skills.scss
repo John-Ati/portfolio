@@ -1,0 +1,272 @@
+.skills {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  min-height: 34rem;
+  overflow: hidden;
+}
+
+.skills__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem;
+  border-right: 1px solid var(--border);
+  background: rgb(var(--bg-rgb) / 45%);
+
+  .tab {
+    text-align: left;
+  }
+}
+
+/* Same box height for every tab: the panel fills the row and scrolls inside. */
+.skills__panel {
+  height: 0;
+  min-height: 100%;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: rgb(var(--accent-rgb) / 45%) transparent;
+  scrollbar-width: thin;
+}
+
+.skills__head {
+  margin-bottom: 1.6rem;
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  p {
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+  }
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.skill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 132px;
+  padding: 1.1rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  text-align: center;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s,
+    box-shadow 0.25s;
+  animation: tile-in 0.45s var(--ease) both;
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 35}ms;
+    }
+  }
+
+  &__icon {
+    color: var(--text-muted);
+    transition:
+      color 0.25s,
+      transform 0.25s var(--ease),
+      filter 0.25s;
+  }
+
+  &__name {
+    color: var(--text);
+    font-size: 0.85rem;
+    line-height: 1.35;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  &__badge {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.45rem;
+    padding: 0.05rem 0.4rem;
+    border: 1px solid rgb(245 196 81 / 45%);
+    border-radius: 4px;
+    color: var(--warning);
+    font-size: 0.62rem;
+  }
+
+  &:hover {
+    border-color: var(--border-strong);
+    box-shadow: 0 0 22px rgb(var(--accent-rgb) / 12%);
+    transform: translateY(-4px);
+
+    .skill__icon {
+      transform: scale(1.12);
+      filter: drop-shadow(0 0 10px currentColor);
+    }
+  }
+
+  &--academic {
+    border-style: dashed;
+  }
+}
+
+.skills__legend {
+  margin-top: 1.5rem;
+  color: var(--text-dim);
+  font-size: 0.74rem;
+}
+
+.skills__legend-sep {
+  margin-inline: 0.6rem;
+}
+
+.skills__legend-academic {
+  color: var(--warning);
+}
+
+@media (max-width: 820px) {
+  .skills {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .skills__panel {
+    height: auto;
+    min-height: 0;
+    max-height: 72vh;
+  }
+
+  .skills__tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+
+    .tab {
+      flex: none;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill {
+    min-height: 116px;
+  }
+}
+
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.skills__count {
+  margin-left: 0.5rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.skills__group + .skills__group {
+  margin-top: 1.75rem;
+}
+
+.skills__group-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed var(--border);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.skills__group-count {
+  margin-left: auto;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+.skills__grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.7rem;
+
+  .skill {
+    min-height: 104px;
+    gap: 0.55rem;
+    padding: 0.85rem 0.6rem;
+  }
+}
+
+/* Icons light up in their brand color one after another, like a wave. */
+.skill .skill__icon {
+  color: var(--brand, var(--accent));
+}
+
+/*
+ * The wave starts when the box scrolls into view (RevealDirective adds .is-visible),
+ * then a lighter wave runs again every 10 seconds.
+ */
+.skills.is-visible .skill .skill__icon {
+  animation:
+    icon-wave 0.7s var(--ease) both,
+    icon-pulse 10s var(--ease) infinite;
+  animation-delay: calc(var(--i, 0) * 40ms + 150ms), calc(var(--i, 0) * 40ms + 10s);
+}
+
+@keyframes icon-pulse {
+  0%,
+  8%,
+  100% {
+    filter: none;
+    transform: scale(1);
+  }
+
+  4% {
+    filter: drop-shadow(0 0 12px var(--brand, var(--accent)));
+    transform: scale(1.15);
+  }
+}
+
+@keyframes icon-wave {
+  0% {
+    color: var(--text-dim);
+    filter: none;
+    transform: scale(1);
+  }
+
+  45% {
+    color: var(--brand, var(--accent));
+    filter: drop-shadow(0 0 12px var(--brand, var(--accent)));
+    transform: scale(1.18);
+  }
+
+  100% {
+    color: var(--brand, var(--accent));
+    filter: none;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills.is-visible .skill .skill__icon {
+    animation: none;
+  }
+}

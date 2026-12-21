@@ -1,0 +1,57 @@
+<header class="navbar" [class.navbar--scrolled]="scrolled()" [class.navbar--open]="menuOpen()">
+  <nav class="navbar__inner container" aria-label="Principal">
+    <a
+      class="brand"
+      href="/"
+      (click)="navigate($event, 'inicio')"
+      aria-label="John Ati, ir al inicio"
+    >
+      <span class="brand__prompt" aria-hidden="true">&gt;_</span>
+      <span class="brand__name">john.ati</span><span class="brand__ext">.dev</span>
+    </a>
+
+    <div class="navbar__actions">
+      <a
+        class="btn btn--primary navbar__cta"
+        [href]="urlOf('contacto')"
+        (click)="navigate($event, 'contacto')"
+      >
+        <app-ui-icon name="mail" [size]="16" /> Contacto
+      </a>
+      <button
+        class="theme-toggle"
+        type="button"
+        (click)="theme.cycle()"
+        [attr.aria-label]="'Tema: ' + themeLabels[theme.mode()] + '. Cambiar tema'"
+      >
+        <app-ui-icon [name]="themeIcons[theme.mode()]" [size]="16" />
+        <span class="theme-toggle__label">{{ themeLabels[theme.mode()] }}</span>
+      </button>
+      <button
+        class="menu-toggle"
+        type="button"
+        [attr.aria-expanded]="menuOpen()"
+        aria-controls="primary-menu"
+        [attr.aria-label]="menuOpen() ? 'Cerrar menú' : 'Abrir menú'"
+        (click)="toggleMenu()"
+      >
+        <app-ui-icon [name]="menuOpen() ? 'close' : 'menu'" [size]="22" />
+      </button>
+    </div>
+
+    <ul id="primary-menu" class="menu" role="list">
+      @for (item of items; track item.id; let i = $index) {
+        <li>
+          <a
+            class="menu__link"
+            [href]="urlOf(item.id)"
+            [attr.aria-current]="activeId() === item.id ? 'true' : null"
+            (click)="navigate($event, item.id)"
+          >
+            <span class="menu__index" aria-hidden="true">0{{ i + 1 }}.</span>{{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+</header>

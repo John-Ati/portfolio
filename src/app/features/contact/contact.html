@@ -1,0 +1,125 @@
+<section id="contacto" class="section" aria-labelledby="contact-title">
+  <div class="container">
+    <app-section-header
+      code="// 07 · contacto"
+      title="Ponte en"
+      highlight="contacto"
+      headingId="contact-title"
+      subtitle="Escríbeme por correo o encuéntrame en mis perfiles profesionales."
+    />
+
+    <div class="contact-layout">
+      <div class="contact-intro" appReveal>
+        <p class="contact-intro__code mono"><span class="accent">></span> ¿conversamos?</p>
+        <h3 class="contact-intro__title">Construyamos algo que funcione de verdad</h3>
+        <p class="contact-intro__text">
+          Desarrollo aplicaciones web, servicios backend, integraciones entre sistemas y
+          automatizaciones con inteligencia artificial. Si tienes un proyecto o una oportunidad,
+          escríbeme.
+        </p>
+        <ul class="contact-intro__list" role="list">
+          <li><span class="accent mono">01</span> Aplicaciones web y microfrontends</li>
+          <li><span class="accent mono">02</span> APIs, microservicios e integraciones</li>
+          <li><span class="accent mono">03</span> Automatización de procesos con IA</li>
+        </ul>
+        @if (config.contactEmail; as email) {
+          <a class="btn btn--primary contact-intro__cta" [href]="'mailto:' + email">
+            <app-ui-icon name="mail" /> Enviar un correo
+          </a>
+        }
+      </div>
+
+      <div class="contact panel" appReveal>
+        <div class="contact__bar mono" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          john&#64;portfolio: ~/contacto
+        </div>
+
+        <div class="contact__body">
+          <p class="contact__command mono"><span class="accent">$</span> contact --list</p>
+
+          <ul class="channels" role="list">
+            @if (config.contactEmail; as email) {
+              <li class="channel">
+                <span class="channel__icon" aria-hidden="true"
+                  ><app-ui-icon name="mail" [size]="22"
+                /></span>
+                <div class="channel__info">
+                  <span class="channel__label mono">correo</span>
+                  <a class="channel__value" [href]="'mailto:' + email">{{ email }}</a>
+                </div>
+                <div class="channel__actions">
+                  <a class="btn btn--primary" [href]="'mailto:' + email">
+                    <app-ui-icon name="mail" /> Escribir
+                  </a>
+                  <button class="btn btn--ghost" type="button" (click)="copyEmail(email)">
+                    <app-ui-icon [name]="copyStatus() === 'copied' ? 'check' : 'copy'" />
+                    {{ copyStatus() === 'copied' ? 'Copiado' : 'Copiar' }}
+                  </button>
+                </div>
+              </li>
+            }
+            @if (config.githubUrl; as github) {
+              <li class="channel">
+                <span class="channel__icon" aria-hidden="true"
+                  ><app-ui-icon name="github" [size]="22"
+                /></span>
+                <div class="channel__info">
+                  <span class="channel__label mono">github</span>
+                  <a
+                    class="channel__value"
+                    [href]="github"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ github.replace('https://', '') }}
+                    <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+                  </a>
+                </div>
+              </li>
+            }
+            @if (config.linkedinUrl; as linkedin) {
+              <li class="channel">
+                <span class="channel__icon" aria-hidden="true"
+                  ><app-ui-icon name="linkedin" [size]="22"
+                /></span>
+                <div class="channel__info">
+                  <span class="channel__label mono">linkedin</span>
+                  <a
+                    class="channel__value"
+                    [href]="linkedin"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {{ linkedin.replace('https://', '').replace('www.', '') }}
+                    <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+                  </a>
+                </div>
+              </li>
+            }
+            <li class="channel">
+              <span class="channel__icon" aria-hidden="true"
+                ><app-ui-icon name="pin" [size]="22"
+              /></span>
+              <div class="channel__info">
+                <span class="channel__label mono">ubicación</span>
+                <span class="channel__value">{{ profile.location }}</span>
+              </div>
+            </li>
+          </ul>
+
+          <p class="contact__status mono" role="status" aria-live="polite">
+            @switch (copyStatus()) {
+              @case ('copied') {
+                <span class="accent">✔ correo copiado al portapapeles</span>
+              }
+              @case ('failed') {
+                <span class="contact__error">✖ no se pudo copiar; usa el botón «Escribir»</span>
+              }
+            }
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,239 @@
+:host {
+  display: contents;
+}
+
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-height);
+  transition:
+    background-color 0.3s,
+    border-color 0.3s,
+    backdrop-filter 0.3s;
+  border-bottom: 1px solid transparent;
+
+  &--scrolled,
+  &--open {
+    background: rgb(var(--bg-rgb) / 82%);
+    border-bottom-color: var(--border);
+    backdrop-filter: blur(14px);
+  }
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-decoration: none;
+
+  &__prompt {
+    margin-right: 0.45rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    animation: blink 1.2s steps(2, start) infinite;
+  }
+
+  &__ext {
+    color: var(--accent);
+  }
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+}
+
+.menu__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.6rem 0.2rem;
+    height: 2px;
+    background: var(--accent);
+    box-shadow: var(--accent-glow);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  &:hover,
+  &[aria-current='true'] {
+    color: var(--accent);
+  }
+
+  &[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+}
+
+.menu__index {
+  margin-right: 0.3rem;
+  color: var(--text-dim);
+  font-size: 0.68rem;
+}
+
+.menu-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: grid;
+  }
+
+  /* The header uses backdrop-filter, which makes it the containing block: size the panel explicitly. */
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: calc(100dvh - var(--header-height));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 1.5rem 1.25rem 2rem;
+    overflow-y: auto;
+    background: rgb(var(--bg-rgb) / 97%);
+    backdrop-filter: blur(14px);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s var(--ease),
+      transform 0.25s var(--ease),
+      visibility 0s linear 0.25s;
+  }
+
+  .navbar--open .menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .menu__link {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+
+    &::after {
+      display: none;
+    }
+
+    &[aria-current='true'] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+  }
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.2;
+  }
+}
+
+.menu {
+  order: 1;
+}
+
+.navbar__actions {
+  display: flex;
+  order: 2;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+
+  &:hover {
+    border-color: var(--border-strong);
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 1180px) and (min-width: 961px) {
+  .theme-toggle__label {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .theme-toggle {
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle__label {
+    display: none;
+  }
+}
+
+.navbar__cta {
+  min-height: 40px;
+  padding: 0.45rem 1rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 520px) {
+  .navbar__cta {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+}
