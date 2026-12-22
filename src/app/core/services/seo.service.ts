@@ -75,6 +75,7 @@ export class SeoService {
       ...(url ? { url } : {}),
       ...(sameAs.length ? { sameAs } : {}),
       address: { '@type': 'PostalAddress', addressCountry: 'EC' },
+      worksFor: { '@type': 'Organization', name: 'Viamatica S.A.' },
       alumniOf: this.content.education
         .filter((item) => !item.inProgress)
         .map((item) => ({

@@ -8,8 +8,8 @@ export function buildExperience(
   return [
     {
       id: 'insurance-assignment',
-      company: 'Empresa de desarrollo de software',
-      context: 'Asignación a un cliente del sector asegurador',
+      company: 'Viamatica S.A.',
+      context: 'Asignación en Citytech para un cliente del sector asegurador',
       role: config.currentRole,
       start: 'Septiembre 2025',
       end: 'Actualidad',
@@ -31,7 +31,7 @@ export function buildExperience(
     },
     {
       id: 'client-projects',
-      company: 'Empresa de desarrollo de software',
+      company: 'Viamatica S.A.',
       context: 'Proyectos para clientes de los sectores corporativo y público',
       role: config.currentRole,
       start: config.currentRoleStart,
@@ -59,7 +59,7 @@ export function buildExperience(
     },
     {
       id: 'technical-support',
-      company: 'Proveedor de televisión e internet',
+      company: 'Telenews',
       role: 'Soporte Técnico',
       start: 'Noviembre 2021',
       end: 'Febrero 2022',

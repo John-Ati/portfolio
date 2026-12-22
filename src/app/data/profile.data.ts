@@ -12,8 +12,8 @@ export const PROFILE: Profile = {
   heroRoles: ['Frontend · Backend · Integraciones', 'Automatización con IA'],
   tagline: 'Full Stack · Integraciones · Automatización con IA',
   about: [
-    'Soy Ingeniero de Software por la Universidad de Guayaquil y desarrollador full stack. Construyo soluciones de punta a punta: interfaces web, servicios backend, integraciones entre sistemas y automatizaciones, guiado por especificaciones y pruebas.',
-    'Hoy formo parte del equipo que desarrolla la plataforma de integración omnicanal y ventas de una empresa del sector asegurador, y curso la Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos en la UNEMI.',
+    'Soy Ingeniero de Software por la Universidad de Guayaquil y desarrollador en Viamatica. Construyo soluciones de punta a punta: interfaces web, servicios backend, integraciones entre sistemas y automatizaciones, guiado por especificaciones y pruebas.',
+    'Hoy formo parte del equipo que desarrolla la plataforma de integración omnicanal y ventas de una empresa del sector asegurador, en una asignación en Citytech, y curso la Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos en la UNEMI.',
   ],
   pillars: [
     {
