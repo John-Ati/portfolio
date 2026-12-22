@@ -25,6 +25,9 @@ jobs:
       LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
       CURRENT_ROLE: ${{ vars.CURRENT_ROLE }}
     steps:
+      - name: Remember when the run started
+        run: echo "DEPLOY_STARTED_AT=$(date +%s%3N)" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-node@v5
@@ -32,16 +35,22 @@ jobs:
           node-version-file: .node-version
           cache: npm
 
-      - run: npm ci
+      - id: install
+        run: npm ci
 
       - name: Test
-        run: npm test
+        id: test
+        run: |
+          npm test
+          npm run test:scripts
 
       - name: Build
+        id: build
         run: npm run build
 
       # Deploys only from main pushes and manual runs; pull requests just build and test.
       - name: Create the Pages project if it does not exist
+        id: project
         if: github.event_name != 'pull_request'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -51,9 +60,23 @@ jobs:
             || npx --yes wrangler@4 pages project create john-ati --production-branch=main
 
       - name: Deploy
+        id: deploy
         if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist/portfolio/browser --project-name=john-ati --branch=main --commit-dirty=true
+
+      # One entry in the admin panel's Logs: published, failed (and where) or cancelled.
+      # Off while the PANEL_LOG_* secrets are empty; it can never fail the deploy.
+      - name: Send the result to the admin panel
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          PANEL_LOG_URL: ${{ secrets.PANEL_LOG_URL }}
+          PANEL_LOG_TOKEN: ${{ secrets.PANEL_LOG_TOKEN }}
+          JOB_STATUS: ${{ job.status }}
+          STEPS_JSON: ${{ toJSON(steps) }}
+        run: node scripts/send-log.mjs
