@@ -61,16 +61,19 @@
     }
   </ul>
 
-  @if (p.repoUrl || p.demoUrl) {
+  @if (links().length) {
     <div class="detail__links">
-      @if (p.repoUrl) {
-        <a class="btn btn--ghost" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">
-          <app-ui-icon name="github" /> Ver código
-        </a>
-      }
-      @if (p.demoUrl) {
-        <a class="btn btn--primary" [href]="p.demoUrl" target="_blank" rel="noopener noreferrer">
-          <app-ui-icon name="external" /> Ver demo
+      @for (link of links(); track link.url) {
+        <a
+          class="btn"
+          [class.btn--primary]="link.primary"
+          [class.btn--ghost]="!link.primary"
+          [href]="link.url"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <app-ui-icon [name]="link.icon" /> {{ link.label }}
+          <span class="visually-hidden">(se abre en una pestaña nueva)</span>
         </a>
       }
     </div>

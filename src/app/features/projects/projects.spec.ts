@@ -21,9 +21,25 @@ describe('project data', () => {
 
   it('only links to https resources', () => {
     for (const project of PROJECTS) {
-      for (const url of [project.repoUrl, project.demoUrl]) {
-        if (url) expect(url.startsWith('https://')).toBe(true);
+      for (const link of project.links) {
+        expect(link.url.startsWith('https://')).toBe(true);
       }
+    }
+  });
+
+  it('links every project to its demo repository, named after the project id', () => {
+    for (const project of PROJECTS) {
+      const repositories = project.links.filter((link) => link.kind === 'repository');
+      expect(repositories.map((link) => link.url)).toContain(
+        `https://github.com/John-Ati/${project.id}`,
+      );
+    }
+  });
+
+  it('does not repeat a link inside a project', () => {
+    for (const project of PROJECTS) {
+      const urls = project.links.map((link) => link.url);
+      expect(new Set(urls).size).toBe(urls.length);
     }
   });
 });

@@ -59,8 +59,23 @@ export interface Project {
   /** Ordered architecture flow, shown as a pipeline. */
   readonly flow: readonly string[];
   readonly stack: readonly string[];
-  readonly repoUrl?: string;
-  readonly demoUrl?: string;
+  /** Public resources of the project, in display order. Empty when there is nothing public. */
+  readonly links: readonly ProjectLink[];
+}
+
+/**
+ * Kind of public resource. It sets the icon and the default label; add a kind here (and its
+ * label and icon in project-detail.ts) to support a new type of link.
+ */
+export type ProjectLinkKind = 'repository' | 'demo' | 'docs';
+
+/** Plain data (JSON-friendly) so an external admin panel can provide it as is. */
+export interface ProjectLink {
+  readonly kind: ProjectLinkKind;
+  /** https only. */
+  readonly url: string;
+  /** Overrides the default label, e.g. "Código del backend" when a project has several repos. */
+  readonly label?: string;
 }
 
 export interface Experience {

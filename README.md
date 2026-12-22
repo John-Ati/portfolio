@@ -100,7 +100,20 @@ Content is separated from the components. Edit these files and rebuild:
 | `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere |
 
 Skills use `evidence: 'professional' | 'academic'`. There are no percentages or proficiency
-levels on purpose. To add a public project, fill `repoUrl` and/or `demoUrl` (https only).
+levels on purpose. Each project has a `links` list (https only), shown as buttons in this order:
+
+```ts
+links: [
+  { kind: 'repository', url: 'https://github.com/John-Ati/call-quality-ai' },
+  { kind: 'repository', url: 'https://github.com/John-Ati/other-repo', label: 'Código del backend' },
+  { kind: 'demo', url: 'https://demo.example.com' },
+],
+```
+
+`kind` (`repository`, `demo`, `docs`) sets the icon and the default label; `label` overrides it.
+The list is plain data, so a future admin panel can deliver it through `PORTFOLIO_CONTENT`
+without changing any component. To add a new kind, extend `ProjectLinkKind` in
+`src/app/models/portfolio.models.ts` and `LINK_STYLES` in `project-detail.ts`.
 
 ## Project structure
 

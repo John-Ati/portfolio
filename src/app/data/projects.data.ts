@@ -1,4 +1,4 @@
-import type { Project, ProjectCategory } from '../models/portfolio.models';
+import type { Project, ProjectCategory, ProjectLink } from '../models/portfolio.models';
 
 export const PROJECT_FILTERS: readonly { id: ProjectCategory | 'all'; label: string }[] = [
   { id: 'all', label: '$ todos' },
@@ -12,13 +12,20 @@ const ASSIGNMENT_CONTEXT = 'Asignación a cliente';
 const ASSIGNMENT_PERIOD = 'Sep 2025 – actualidad';
 const CLIENT_CONTEXT = 'Proyecto para cliente';
 
+/** Public demo repository on GitHub. Each demo repository is named after its project id. */
+const demoRepo = (name: string): ProjectLink => ({
+  kind: 'repository',
+  url: `https://github.com/John-Ati/${name}`,
+});
+
 /**
  * Professional projects only, described by sector instead of client name. Source code belongs
- * to the clients: `repoUrl` / `demoUrl` point to demos rebuilt from scratch with fictitious data.
+ * to the clients: `links` point to demos rebuilt from scratch with fictitious data.
  */
 export const PROJECTS: readonly Project[] = [
   {
     id: 'omnichannel-contact-center',
+    links: [demoRepo('omnichannel-contact-center')],
     name: 'Plataforma de integración omnicanal para contact center',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -49,6 +56,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'insurance-quote-service',
+    links: [demoRepo('insurance-quote-service')],
     name: 'Microservicio de ventas y cotización de seguros',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -80,6 +88,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'call-quality-ai',
+    links: [demoRepo('call-quality-ai')],
     name: 'Control de calidad de llamadas con IA',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -109,6 +118,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'lead-qualification-agent',
+    links: [demoRepo('lead-qualification-agent')],
     name: 'Agente conversacional de precalificación de clientes',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -130,6 +140,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'angular-microfrontends-platform',
+    links: [demoRepo('angular-microfrontends-platform')],
     name: 'Modernización de arquitectura de microfrontends',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -158,6 +169,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'crm-contact-center-middleware',
+    links: [demoRepo('crm-contact-center-middleware')],
     name: 'Middleware de integración CRM – contact center',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -177,6 +189,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'client-onboarding-portal',
+    links: [demoRepo('client-onboarding-portal')],
     name: 'Sistema de registro de clientes y proveedores',
     client: 'Sector asegurador',
     context: ASSIGNMENT_CONTEXT,
@@ -196,6 +209,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'security-admin-microfrontend',
+    links: [demoRepo('security-admin-microfrontend')],
     name: 'Módulo de seguridad con microfrontends',
     client: 'Sector corporativo',
     context: CLIENT_CONTEXT,
@@ -210,6 +224,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'cms-interactive-maps',
+    links: [demoRepo('cms-interactive-maps')],
     name: 'Plataforma web con CMS y mapas interactivos',
     client: 'Sector público',
     context: CLIENT_CONTEXT,
@@ -224,6 +239,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'requests-dashboard',
+    links: [demoRepo('requests-dashboard')],
     name: 'Portal de gestión de solicitudes y dashboards',
     client: 'Sector corporativo',
     context: CLIENT_CONTEXT,
@@ -242,6 +258,7 @@ export const PROJECTS: readonly Project[] = [
   },
   {
     id: 'security-requests-platform',
+    links: [demoRepo('security-requests-platform')],
     name: 'Plataforma de gestión de solicitudes de seguridad',
     client: 'Sector corporativo',
     context: CLIENT_CONTEXT,

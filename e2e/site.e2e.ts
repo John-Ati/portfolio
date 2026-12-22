@@ -47,6 +47,23 @@ test('no client or internal product names in the page', async ({ page }) => {
   expect(await page.content()).not.toMatch(FORBIDDEN_NAMES);
 });
 
+test('every project links to its public demo repository', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'On mobile the detail opens in a dialog; one viewport is enough');
+  await openHydrated(page, '/proyectos');
+  const items = page
+    .locator('#proyectos')
+    .getByRole('list', { name: 'Proyectos' })
+    .getByRole('button');
+  const count = await items.count();
+  expect(count).toBe(11);
+  for (let i = 0; i < count; i++) {
+    await items.nth(i).click();
+    const link = page.locator('.inspector__detail').getByRole('link', { name: /Ver código/ });
+    await expect(link).toHaveAttribute('href', /^https:\/\/github\.com\/John-Ati\/[a-z-]+$/);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
+});
+
 test('unknown paths fall back to the home page', async ({ page }) => {
   await page.goto('/no-existe');
   await expect(page.locator('#inicio')).toBeVisible();
@@ -86,7 +103,10 @@ test('skills tabs work with the keyboard', async ({ page }) => {
 test('menu link scrolls to the section and updates the URL', async ({ page, isMobile }) => {
   await page.goto('/');
   if (isMobile) await page.getByRole('button', { name: 'Abrir menú' }).click();
-  await page.locator('#primary-menu').getByRole('link', { name: /Experiencia/ }).click();
+  await page
+    .locator('#primary-menu')
+    .getByRole('link', { name: /Experiencia/ })
+    .click();
   await expect(page).toHaveURL(/\/experiencia$/);
   await expect(page.locator('#experiencia')).toBeInViewport();
 });
