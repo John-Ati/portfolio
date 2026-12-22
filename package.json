@@ -11,7 +11,8 @@
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run config",
     "test": "ng test --watch=false",
-    "preview": "npx --yes serve dist/portfolio/browser"
+    "preview": "npx --yes serve dist/portfolio/browser",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.20.0",
@@ -34,6 +35,7 @@
     "@angular/compiler-cli": "^22.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.12.0",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",

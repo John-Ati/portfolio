@@ -53,3 +53,7 @@ public/sitemap.xml
 
 # Internal task notes
 odd/
+
+# Playwright
+/playwright-report
+/test-results

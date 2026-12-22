@@ -40,6 +40,15 @@ docker compose down            # stop it
 The image builds the site with Node and serves only `dist/portfolio/browser` through nginx,
 with the same clean URLs and headers as production (`docker/nginx.conf`).
 
+## End-to-end tests (Playwright)
+
+```bash
+npx playwright install chromium   # once
+npm run e2e                       # against http://localhost:8080; set BASE_URL to change it
+```
+
+Tests live in `e2e/*.e2e.ts` (desktop and mobile). They are local only: CI keeps running `npm test`.
+
 ## Configuration (`.env`)
 
 Every value is **public**: it ends up in the website. Never put passwords or API keys here.
