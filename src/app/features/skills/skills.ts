@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import type { SkillCategory } from '../../models/portfolio.models';
-import { SKILL_CATEGORIES } from '../../data/skills.data';
+import { PORTFOLIO_CONTENT, countSkills } from '../../core/content/portfolio-content';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { SectionHeader } from '../../shared/ui/section-header';
 import { TechIcon } from '../../shared/ui/tech-icon';
@@ -15,13 +15,7 @@ interface SkillTab {
   readonly groups: readonly SkillCategory[];
 }
 
-const ALL_TAB: SkillTab = {
-  id: 'all',
-  command: '$ todos',
-  label: 'Todas las tecnologías',
-  description: 'Vista completa, agrupada por área.',
-  groups: SKILL_CATEGORIES,
-};
+const ALL_TAB_ID = 'all';
 
 @Component({
   selector: 'app-skills',
@@ -31,9 +25,17 @@ const ALL_TAB: SkillTab = {
   styleUrl: './skills.scss',
 })
 export class Skills {
+  private readonly categories = inject(PORTFOLIO_CONTENT).skills;
+
   protected readonly tabs: readonly SkillTab[] = [
-    ALL_TAB,
-    ...SKILL_CATEGORIES.map((category) => ({
+    {
+      id: ALL_TAB_ID,
+      command: '$ todos',
+      label: 'Todas las tecnologías',
+      description: 'Vista completa, agrupada por área.',
+      groups: this.categories,
+    },
+    ...this.categories.map((category) => ({
       id: category.id,
       command: category.command,
       label: category.label,
@@ -41,13 +43,10 @@ export class Skills {
       groups: [category],
     })),
   ];
-  protected readonly totalSkills = SKILL_CATEGORIES.reduce(
-    (total, category) => total + category.skills.length,
-    0,
-  );
+  protected readonly totalSkills = countSkills(this.categories);
   protected readonly activeIndex = signal(0);
   protected readonly active = computed(() => this.tabs[this.activeIndex()]);
-  protected readonly showsAll = computed(() => this.active().id === ALL_TAB.id);
+  protected readonly showsAll = computed(() => this.active().id === ALL_TAB_ID);
   /** Index of the first tile of each group, so the color wave runs across all groups in order. */
   protected readonly groupOffsets = computed(() => {
     let total = 0;
