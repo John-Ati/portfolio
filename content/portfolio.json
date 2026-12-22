@@ -1,0 +1,1059 @@
+{
+  "profile": {
+    "fullName": "John Gerson Ati Heras",
+    "firstNames": "John Gerson",
+    "lastNames": "Ati Heras",
+    "title": "Ingeniero de Software",
+    "location": "Ecuador",
+    "headline": "Diseño y desarrollo aplicaciones web de punta a punta: interfaces modernas, servicios backend escalables, integraciones entre sistemas y automatización con inteligencia artificial.",
+    "tagline": "Full Stack · Integraciones · Automatización con IA",
+    "heroRoles": [
+      "Frontend · Backend · Integraciones",
+      "Automatización con IA"
+    ],
+    "about": [
+      "Soy Ingeniero de Software por la Universidad de Guayaquil y desarrollador en Viamatica. Construyo soluciones de punta a punta: interfaces web, servicios backend, integraciones entre sistemas y automatizaciones, guiado por especificaciones y pruebas.",
+      "Hoy formo parte del equipo que desarrolla la plataforma de integración omnicanal y ventas de una empresa del sector asegurador, en una asignación en Citytech, y curso la Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos en la UNEMI."
+    ],
+    "pillars": [
+      {
+        "code": "01 // FRONTEND",
+        "title": "Aplicaciones web",
+        "description": "Angular, TypeScript, microfrontends y componentes reutilizables."
+      },
+      {
+        "code": "02 // BACKEND",
+        "title": "APIs y microservicios",
+        "description": ".NET y NestJS con arquitectura limpia, CQRS y pruebas."
+      },
+      {
+        "code": "03 // INTEGRACIÓN",
+        "title": "Sistemas conectados",
+        "description": "CRM, contact center y mensajería por eventos con Kafka."
+      },
+      {
+        "code": "04 // IA",
+        "title": "Automatización con IA",
+        "description": "Flujos y agentes con n8n y modelos de lenguaje."
+      }
+    ],
+    "facts": [
+      {
+        "key": "empresa",
+        "value": "Viamatica S.A."
+      },
+      {
+        "key": "asignación",
+        "value": "Citytech · sector asegurador"
+      }
+    ],
+    "technologies": [
+      {
+        "key": "frontend",
+        "value": "Angular · TypeScript · JavaScript · microfrontends"
+      },
+      {
+        "key": "backend",
+        "value": ".NET · NestJS · Node.js · Python"
+      },
+      {
+        "key": "datos",
+        "value": "Oracle · PostgreSQL · MongoDB"
+      },
+      {
+        "key": "integración",
+        "value": "APIs REST · Apache Kafka · CRM · contact center"
+      },
+      {
+        "key": "ia",
+        "value": "n8n · OpenAI · agentes · búsqueda vectorial"
+      },
+      {
+        "key": "devops",
+        "value": "Git · GitLab CI/CD · Docker"
+      }
+    ]
+  },
+  "contact": {
+    "email": null,
+    "githubUrl": null,
+    "linkedinUrl": null,
+    "currentRole": null
+  },
+  "skills": [
+    {
+      "id": "frontend",
+      "label": "Frontend",
+      "command": "$ frontend",
+      "description": "Interfaces y microfrontends para portales y sistemas empresariales.",
+      "skills": [
+        {
+          "name": "Angular",
+          "icon": "angular",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "TypeScript",
+          "icon": "typescript",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "HTML",
+          "icon": "html5",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "CSS",
+          "icon": "css",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Native Federation",
+          "icon": "concept-federation",
+          "evidence": "professional"
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "tailwindcss",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Bootstrap",
+          "icon": "bootstrap",
+          "evidence": "professional"
+        },
+        {
+          "name": "Leaflet",
+          "icon": "leaflet",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "label": "Backend",
+      "command": "$ backend",
+      "description": "APIs REST, microservicios e integraciones con plataformas externas.",
+      "skills": [
+        {
+          "name": ".NET / ASP.NET Core",
+          "icon": "dotnet",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": ".NET Framework (Web API)",
+          "icon": "dotnet",
+          "evidence": "professional"
+        },
+        {
+          "name": "NestJS",
+          "icon": "nestjs",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Node.js",
+          "icon": "nodedotjs",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "FastAPI",
+          "icon": "fastapi",
+          "evidence": "professional"
+        },
+        {
+          "name": "Apache Kafka",
+          "icon": "apachekafka",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Zoho CRM (API)",
+          "icon": "zoho",
+          "evidence": "professional"
+        },
+        {
+          "name": "Genesys Cloud (API)",
+          "icon": "concept-contact-center",
+          "evidence": "professional"
+        },
+        {
+          "name": "JWT / OAuth2",
+          "icon": "jsonwebtokens",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "languages",
+      "label": "Lenguajes",
+      "command": "$ lenguajes",
+      "description": "Lenguajes que uso en proyectos de cliente.",
+      "skills": [
+        {
+          "name": "TypeScript",
+          "icon": "typescript",
+          "evidence": "professional"
+        },
+        {
+          "name": "C#",
+          "icon": "concept-csharp",
+          "evidence": "professional"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript",
+          "evidence": "professional"
+        },
+        {
+          "name": "Python",
+          "icon": "python",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "SQL",
+          "icon": "concept-sql",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "databases",
+      "label": "Bases de datos",
+      "command": "$ datos",
+      "description": "Consultas, repositorios y modelos de datos.",
+      "skills": [
+        {
+          "name": "Oracle",
+          "icon": "concept-oracle",
+          "evidence": "professional"
+        },
+        {
+          "name": "PostgreSQL",
+          "icon": "postgresql",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "pgvector",
+          "icon": "postgresql",
+          "evidence": "professional"
+        },
+        {
+          "name": "MongoDB",
+          "icon": "mongodb",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "SQL Server",
+          "icon": "concept-sqlserver",
+          "evidence": "academic"
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "command": "$ devops",
+      "description": "Control de versiones, pipelines y contenedores.",
+      "skills": [
+        {
+          "name": "Git",
+          "icon": "git",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "GitLab",
+          "icon": "gitlab",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "GitLab CI/CD",
+          "icon": "gitlab",
+          "evidence": "professional"
+        },
+        {
+          "name": "Docker",
+          "icon": "docker",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Bun",
+          "icon": "bun",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Arquitectura",
+      "command": "$ arquitectura",
+      "description": "Patrones y prácticas con los que diseño y entrego software.",
+      "skills": [
+        {
+          "name": "Arquitectura hexagonal",
+          "icon": "concept-hexagonal",
+          "evidence": "professional"
+        },
+        {
+          "name": "Clean Architecture",
+          "icon": "concept-clean",
+          "evidence": "professional"
+        },
+        {
+          "name": "CQRS (MediatR)",
+          "icon": "concept-cqrs",
+          "evidence": "professional"
+        },
+        {
+          "name": "Microfrontends",
+          "icon": "concept-modules",
+          "evidence": "professional"
+        },
+        {
+          "name": "Desarrollo guiado por especificaciones (SDD)",
+          "icon": "concept-spec",
+          "evidence": "professional"
+        },
+        {
+          "name": "Scrum",
+          "icon": "concept-scrum",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "IA y automatización",
+      "command": "$ ia",
+      "description": "Agentes, flujos automatizados y desarrollo asistido por IA.",
+      "skills": [
+        {
+          "name": "n8n",
+          "icon": "n8n",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "OpenAI",
+          "icon": "concept-openai",
+          "evidence": "professional"
+        },
+        {
+          "name": "Agentes de IA y salida estructurada",
+          "icon": "concept-agent",
+          "evidence": "professional"
+        },
+        {
+          "name": "RAG con pgvector",
+          "icon": "postgresql",
+          "evidence": "professional"
+        },
+        {
+          "name": "Claude Code",
+          "icon": "claude",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Graphify y CodeGraph",
+          "icon": "concept-graph",
+          "evidence": "professional"
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Herramientas",
+      "command": "$ herramientas",
+      "description": "Pruebas, calidad de código y documentación de APIs.",
+      "skills": [
+        {
+          "name": "Vitest",
+          "icon": "vitest",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "xUnit y Moq",
+          "icon": "concept-tests",
+          "evidence": "professional"
+        },
+        {
+          "name": "Postman",
+          "icon": "postman",
+          "evidence": "professional",
+          "sphere": true
+        },
+        {
+          "name": "Swagger / apiDoc",
+          "icon": "swagger",
+          "evidence": "professional"
+        },
+        {
+          "name": "SonarQube",
+          "icon": "sonarqubeserver",
+          "evidence": "professional"
+        },
+        {
+          "name": "ESLint",
+          "icon": "eslint",
+          "evidence": "professional"
+        },
+        {
+          "name": "Prettier",
+          "icon": "prettier",
+          "evidence": "professional"
+        },
+        {
+          "name": "Biome",
+          "icon": "biome",
+          "evidence": "professional"
+        },
+        {
+          "name": "DBeaver",
+          "icon": "dbeaver",
+          "evidence": "professional"
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "omnichannel-contact-center",
+      "name": "Plataforma de integración omnicanal para contact center",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "backend",
+        "integration"
+      ],
+      "summary": "API que conecta Zoho CRM, Genesys Cloud, WhatsApp y el IVR con los sistemas internos.",
+      "goal": "Centralizar la sincronización de contactos, campañas y notificaciones entre los canales de atención y los sistemas internos.",
+      "role": "Desarrollo backend de casos de uso, mensajería asíncrona y persistencia en Oracle.",
+      "highlights": [
+        "Carga masiva asíncrona de contactos hacia Genesys Cloud con productor y consumidor Kafka y repositorio Oracle con Dapper.",
+        "Caso de uso de enriquecimiento de leads con puertos y adaptadores, validado con FluentValidation.",
+        "Migración de notificaciones de WhatsApp y servicios de campañas, e integración de una nueva plataforma de mensajería.",
+        "Validaciones de contactos externos (duplicados, campos obligatorios y cédula ecuatoriana) y documentación con apiDoc."
+      ],
+      "flow": [
+        "Zoho CRM",
+        "API .NET",
+        "Kafka",
+        "Genesys Cloud",
+        "Oracle"
+      ],
+      "stack": [
+        "C#",
+        ".NET",
+        "CQRS (MediatR)",
+        "FluentValidation",
+        "Autofac",
+        "Dapper",
+        "EF Core",
+        "Apache Kafka",
+        "Oracle"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/omnichannel-contact-center"
+        }
+      ]
+    },
+    {
+      "id": "insurance-quote-service",
+      "name": "Microservicio de ventas y cotización de seguros",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "backend",
+        "integration"
+      ],
+      "summary": "Microservicio de la plataforma comercial que enriquece leads del CRM, genera cotizaciones de seguro vehicular y registra resúmenes postinteracción.",
+      "goal": "Completar los datos de los leads del CRM, cotizarlos y registrar el resultado de cada llamada en el módulo de calidad.",
+      "role": "Creé el microservicio y diseñé su dominio, puertos, casos de uso y adaptadores.",
+      "highlights": [
+        "Arquitectura hexagonal con CQRS y validación de contratos con Zod.",
+        "Cotización en el sistema de seguros, selección de plan, PDF en Zoho WorkDrive y actualización del lead.",
+        "Resumen postinteracción con transcripción, resumen de IA de Genesys Cloud y análisis de sentimiento.",
+        "Pruebas unitarias y e2e con Vitest, especificación por requerimiento (SDD) y checklist de paso a producción."
+      ],
+      "flow": [
+        "Zoho CRM",
+        "NestJS",
+        "Servicios de datos",
+        "Oracle DWH"
+      ],
+      "stack": [
+        "NestJS",
+        "TypeScript",
+        "Arquitectura hexagonal",
+        "CQRS",
+        "Zod",
+        "TypeORM",
+        "Oracle",
+        "Vitest",
+        "Bun",
+        "GitLab CI/CD"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/insurance-quote-service"
+        }
+      ]
+    },
+    {
+      "id": "call-quality-ai",
+      "name": "Control de calidad de llamadas con IA",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "ai",
+        "backend"
+      ],
+      "summary": "Análisis de llamadas del contact center con IA frente a una plantilla de calidad ponderada, con dashboard de resultados.",
+      "goal": "Evaluar con IA las llamadas del contact center frente a una plantilla de calidad ponderada.",
+      "role": "Construí el flujo de n8n, el gateway en NestJS, el programador en Python y el pipeline de CI/CD.",
+      "highlights": [
+        "Flujo de n8n que extrae transcripciones de Genesys Cloud y las califica con OpenAI usando salida estructurada.",
+        "Gateway NestJS hacia los webhooks con JWT, límite de peticiones, reintentos, tiempos de espera y alertas por correo.",
+        "Servicio programador en Python (FastAPI y APScheduler) desplegado en Docker.",
+        "Pipeline de GitLab CI/CD con instalación, pruebas, seguridad, build, Docker y despliegue."
+      ],
+      "flow": [
+        "Cron Python",
+        "Gateway NestJS",
+        "n8n",
+        "OpenAI",
+        "Dashboard"
+      ],
+      "stack": [
+        "n8n",
+        "OpenAI",
+        "NestJS",
+        "Python",
+        "FastAPI",
+        "APScheduler",
+        "Docker",
+        "GitLab CI/CD"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/call-quality-ai"
+        }
+      ]
+    },
+    {
+      "id": "lead-qualification-agent",
+      "name": "Agente conversacional de precalificación de clientes",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "ai"
+      ],
+      "proofOfConcept": true,
+      "summary": "Agente conversacional de la plataforma comercial que precalifica y precotiza leads de seguro vehicular antes de derivarlos a un asesor.",
+      "goal": "Precalificar y precotizar leads antes de derivarlos a un asesor comercial.",
+      "role": "Construí la prueba de concepto, la expuse por API y elaboré el informe técnico.",
+      "highlights": [
+        "Agente en n8n con memoria conversacional en PostgreSQL.",
+        "RAG: el agente responde consultando bases de conocimiento vectoriales en pgvector.",
+        "Exposición mediante webhooks y despliegue en el ambiente de calidad.",
+        "Informe técnico de implementación y estimación de las fases siguientes."
+      ],
+      "flow": [
+        "Webhook",
+        "n8n AI Agent",
+        "OpenAI",
+        "PostgreSQL + pgvector"
+      ],
+      "stack": [
+        "n8n",
+        "OpenAI",
+        "PostgreSQL",
+        "pgvector",
+        "REST"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/lead-qualification-agent"
+        }
+      ]
+    },
+    {
+      "id": "angular-microfrontends-platform",
+      "name": "Modernización de arquitectura de microfrontends",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "frontend"
+      ],
+      "summary": "Actualización de los microfrontends del portal corporativo y de su librería de componentes compartidos.",
+      "goal": "Actualizar los microfrontends desde Angular 17, Webpack Module Federation y Karma hacia Angular 22, Native Federation y Vitest.",
+      "role": "Migración versión por versión y desarrollo de componentes de la librería compartida.",
+      "highlights": [
+        "Migración de cuatro microfrontends de Angular 17 a Angular 22.",
+        "Reemplazo de Webpack Module Federation por Native Federation y de Karma por Vitest.",
+        "Migración guiada por especificaciones con puntos de control de verificación y Claude Code.",
+        "Componentes y catálogo de la librería compartida; nueva gestión de módulos y menús del portal."
+      ],
+      "flow": [
+        "Shell",
+        "Native Federation",
+        "Microfrontends",
+        "Librería UI"
+      ],
+      "stack": [
+        "Angular",
+        "TypeScript",
+        "Native Federation",
+        "Vitest",
+        "ESLint",
+        "Bun",
+        "GitLab CI/CD"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/angular-microfrontends-platform"
+        }
+      ]
+    },
+    {
+      "id": "crm-contact-center-middleware",
+      "name": "Middleware de integración CRM – contact center",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "integration",
+        "backend"
+      ],
+      "summary": "Middleware que sincroniza campañas y contactos entre el CRM y la plataforma de contact center.",
+      "goal": "Reflejar en el CRM el resultado de las campañas de voz y WhatsApp.",
+      "role": "Desarrollo de servicios de sincronización y retorno de campañas.",
+      "highlights": [
+        "Creación de contactos en Genesys Cloud desde Zoho con OAuth2 (client credentials).",
+        "Servicios de retorno de campañas de voz y WhatsApp y consulta de estados con cifrado de datos.",
+        "Mapeo de campos movido a configuración externa (JSON) y endpoint de registro de autoinspecciones."
+      ],
+      "flow": [
+        "Zoho CRM",
+        "Web API",
+        "Genesys Cloud"
+      ],
+      "stack": [
+        "C#",
+        "ASP.NET Web API",
+        ".NET Framework",
+        "RestSharp",
+        "OAuth2"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/crm-contact-center-middleware"
+        }
+      ]
+    },
+    {
+      "id": "client-onboarding-portal",
+      "name": "Sistema de registro de clientes y proveedores",
+      "client": "Sector asegurador",
+      "context": "Asignación a cliente",
+      "period": "Sep 2025 – actualidad",
+      "categories": [
+        "frontend",
+        "backend"
+      ],
+      "summary": "Aplicación web y API para registrar clientes y proveedores, personas naturales y jurídicas, con generación de PDF.",
+      "goal": "Registrar clientes y proveedores con validaciones y documentos PDF.",
+      "role": "Desarrollo full stack de validaciones, OTP y plantillas PDF.",
+      "highlights": [
+        "Validación de documentos duplicados y del código de establecimiento del RUC.",
+        "Validación OTP en el formulario de clientes.",
+        "Corrección de mapeos y plantillas PDF: datos de contacto, secciones condicionales y saltos de página."
+      ],
+      "flow": [
+        "Angular",
+        "API .NET",
+        "PDF (Razor)",
+        "PostgreSQL"
+      ],
+      "stack": [
+        "Angular",
+        "TypeScript",
+        "C#",
+        ".NET",
+        "Razor",
+        "PostgreSQL"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/client-onboarding-portal"
+        }
+      ]
+    },
+    {
+      "id": "security-admin-microfrontend",
+      "name": "Módulo de seguridad con microfrontends",
+      "client": "Sector corporativo",
+      "context": "Proyecto para cliente",
+      "period": null,
+      "categories": [
+        "frontend"
+      ],
+      "summary": "Módulo web de seguridad construido con arquitectura de microfrontends.",
+      "goal": "Gestionar la seguridad, los parámetros y los catálogos de la plataforma.",
+      "role": "Desarrollo del módulo de seguridad.",
+      "highlights": [
+        "Microfrontends con Angular Federation.",
+        "Gestión de parámetros y catálogos."
+      ],
+      "flow": [
+        "Angular Federation",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "stack": [
+        "Angular",
+        "Module Federation",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/security-admin-microfrontend"
+        }
+      ]
+    },
+    {
+      "id": "cms-interactive-maps",
+      "name": "Plataforma web con CMS y mapas interactivos",
+      "client": "Sector público",
+      "context": "Proyecto para cliente",
+      "period": null,
+      "categories": [
+        "frontend",
+        "backend"
+      ],
+      "summary": "Aplicativo web con sistema de gestión de contenidos (CMS) y mapas interactivos.",
+      "goal": "Administrar el contenido del aplicativo mediante un CMS.",
+      "role": "Integración de mapas y participación en el CMS y los microservicios.",
+      "highlights": [
+        "Mapas interactivos con Leaflet.",
+        "CMS flexible y microservicios en Node.js."
+      ],
+      "flow": [
+        "Angular",
+        "Microservicios Node.js",
+        "PostgreSQL / MongoDB"
+      ],
+      "stack": [
+        "Angular",
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "Leaflet"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/cms-interactive-maps"
+        }
+      ]
+    },
+    {
+      "id": "requests-dashboard",
+      "name": "Portal de gestión de solicitudes y dashboards",
+      "client": "Sector corporativo",
+      "context": "Proyecto para cliente",
+      "period": null,
+      "categories": [
+        "frontend"
+      ],
+      "summary": "Portal web para gestionar solicitudes, enviar notificaciones por API y visualizar dashboards.",
+      "goal": "Gestionar solicitudes y su seguimiento con indicadores visuales.",
+      "role": "Desarrollo del portal web.",
+      "highlights": [
+        "Gestión de solicitudes y notificaciones por API.",
+        "Dashboards dinámicos con ApexCharts."
+      ],
+      "flow": [
+        "Angular",
+        "API",
+        "PostgreSQL"
+      ],
+      "stack": [
+        "Angular",
+        "ApexCharts",
+        "PostgreSQL"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/requests-dashboard"
+        }
+      ]
+    },
+    {
+      "id": "security-requests-platform",
+      "name": "Plataforma de gestión de solicitudes de seguridad",
+      "client": "Sector corporativo",
+      "context": "Proyecto para cliente",
+      "period": null,
+      "categories": [
+        "frontend"
+      ],
+      "summary": "Plataforma de gestión de seguridad con registro, gestión y validación de solicitudes.",
+      "goal": "Registrar, gestionar y validar solicitudes de seguridad.",
+      "role": "Desarrollo del frontend modular.",
+      "highlights": [
+        "Frontend modular en Angular.",
+        "Registro, gestión y validación de solicitudes."
+      ],
+      "flow": [
+        "Angular",
+        "NestJS",
+        "PostgreSQL"
+      ],
+      "stack": [
+        "Angular",
+        "NestJS",
+        "PostgreSQL",
+        "Swagger"
+      ],
+      "links": [
+        {
+          "kind": "repository",
+          "url": "https://github.com/John-Ati/security-requests-platform"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "insurance-assignment",
+      "company": "Viamatica S.A.",
+      "context": "Asignación en Citytech para un cliente del sector asegurador",
+      "role": "Desarrollador Full Stack",
+      "start": "Septiembre 2025",
+      "end": "Actualidad",
+      "location": "Ecuador",
+      "current": true,
+      "summary": "Desarrollo de la plataforma de integración omnicanal, ventas y vinculación de clientes para una empresa del sector asegurador.",
+      "highlights": [
+        "Servicios backend en C# (.NET y .NET Framework) para contact center, campañas e integración con CRM.",
+        "Microservicios en NestJS con arquitectura hexagonal, CQRS y validación de contratos.",
+        "Modernización de microfrontends en Angular (Native Federation) y de su librería de componentes.",
+        "Flujos de automatización e inteligencia artificial con n8n y modelos de OpenAI.",
+        "Integraciones con Zoho CRM, Genesys Cloud y mensajería por eventos con Apache Kafka.",
+        "Consultas y repositorios sobre Oracle y PostgreSQL.",
+        "Pruebas unitarias y e2e, documentación de APIs y estándares de calidad (SonarQube, ESLint).",
+        "Sprints Scrum, estimación de requerimientos y pases a producción con prácticas de seguridad ISO/IEC 27001."
+      ],
+      "tags": [
+        "C#",
+        ".NET",
+        "NestJS",
+        "Angular",
+        "Oracle",
+        "Kafka",
+        "n8n",
+        "OpenAI"
+      ]
+    },
+    {
+      "id": "client-projects",
+      "company": "Viamatica S.A.",
+      "context": "Proyectos para clientes de los sectores corporativo y público",
+      "role": "Desarrollador Full Stack",
+      "start": "Junio 2023",
+      "end": "Agosto 2025",
+      "location": "Ecuador",
+      "current": false,
+      "summary": "Desarrollo de portales, módulos web y microservicios para distintos clientes de la empresa.",
+      "highlights": [
+        "Módulos web con arquitectura de microfrontends en Angular (Module Federation).",
+        "Aplicativo con CMS y mapas interactivos con Leaflet sobre microservicios en Node.js.",
+        "Portal de gestión de solicitudes con notificaciones por API y dashboards con ApexCharts.",
+        "Frontend modular en Angular sobre APIs en NestJS documentadas con Swagger.",
+        "Persistencia en PostgreSQL y MongoDB."
+      ],
+      "tags": [
+        "Angular",
+        "Module Federation",
+        "Node.js",
+        "NestJS",
+        "PostgreSQL",
+        "MongoDB",
+        "Leaflet"
+      ]
+    },
+    {
+      "id": "technical-support",
+      "company": "Telenews",
+      "role": "Soporte Técnico",
+      "start": "Noviembre 2021",
+      "end": "Febrero 2022",
+      "location": "Ecuador",
+      "current": false,
+      "summary": "Soporte a clientes de servicios de televisión e internet.",
+      "highlights": [
+        "Diagnóstico y resolución de incidencias en servicios de televisión e internet.",
+        "Asistencia en la configuración de módems, routers y decodificadores.",
+        "Orientación a clientes sobre productos y servicios."
+      ],
+      "tags": [
+        "Soporte",
+        "Redes",
+        "Atención al cliente"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "ug",
+      "institution": "Universidad de Guayaquil",
+      "degree": "Ingeniería de Software",
+      "status": "Título obtenido: Ingeniero de Software",
+      "inProgress": false,
+      "level": "Pregrado",
+      "acronym": "UG"
+    },
+    {
+      "id": "unemi",
+      "institution": "Universidad Estatal de Milagro (UNEMI)",
+      "degree": "Maestría en Ingeniería en Software con mención en Sistemas Inteligentes e Intensivos en Datos",
+      "status": "En curso",
+      "inProgress": true,
+      "level": "Posgrado · Maestría",
+      "acronym": "UNEMI",
+      "progress": {
+        "done": 5,
+        "total": 15
+      }
+    }
+  ],
+  "courses": [
+    {
+      "id": "n8n-automation",
+      "name": "Automatización de flujos con n8n",
+      "provider": "Udemy",
+      "date": "2026",
+      "area": "ai",
+      "topics": [
+        "n8n",
+        "Automatización",
+        "Agentes de IA"
+      ]
+    },
+    {
+      "id": "csharp-dotnet",
+      "name": "Desarrollo con C# y .NET",
+      "provider": "Udemy",
+      "date": "2026",
+      "area": "backend",
+      "topics": [
+        "C#",
+        ".NET"
+      ]
+    },
+    {
+      "id": "angular-pro-2025",
+      "name": "Angular Profesional 2025: Signals, Autenticación",
+      "provider": null,
+      "date": "Marzo 2025",
+      "area": "frontend",
+      "topics": [
+        "Angular",
+        "Signals",
+        "Autenticación"
+      ]
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js: Formación en Node.js",
+      "provider": "Udemy",
+      "date": "Noviembre 2024",
+      "area": "backend",
+      "topics": [
+        "Node.js",
+        "APIs"
+      ]
+    },
+    {
+      "id": "angular-zoneless",
+      "name": "Curso Completo de Angular: Componentes, Servicios, Zoneless y Buenas Prácticas",
+      "provider": "Udemy",
+      "date": "Julio 2023",
+      "area": "frontend",
+      "topics": [
+        "Angular",
+        "Zoneless",
+        "Buenas prácticas"
+      ]
+    },
+    {
+      "id": "git-fundamentals",
+      "name": "Fundamentos de Git: Control de Versiones desde Cero",
+      "provider": null,
+      "date": "Abril 2023",
+      "area": "tools",
+      "topics": [
+        "Git",
+        "Control de versiones"
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React: Especialización en React",
+      "provider": "Udemy",
+      "date": "Febrero 2023",
+      "area": "frontend",
+      "topics": [
+        "React"
+      ]
+    },
+    {
+      "id": "typescript-intro",
+      "name": "Introducción a TypeScript desde Cero",
+      "provider": null,
+      "date": "Noviembre 2022",
+      "area": "frontend",
+      "topics": [
+        "TypeScript"
+      ]
+    }
+  ]
+}

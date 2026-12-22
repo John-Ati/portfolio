@@ -53,14 +53,13 @@ Tests live in `e2e/*.e2e.ts` (desktop and mobile). They are local only: CI keeps
 
 Every value is **public**: it ends up in the website. Never put passwords or API keys here.
 
-| Variable             | Purpose                                                          |
-| -------------------- | ---------------------------------------------------------------- |
-| `SITE_URL`           | Final https URL. Enables canonical link, Open Graph URL, sitemap |
-| `CONTACT_EMAIL`      | Contact email (mailto link and copy button)                      |
-| `GITHUB_URL`         | GitHub profile (https)                                           |
-| `LINKEDIN_URL`       | LinkedIn profile (https)                                         |
-| `CURRENT_ROLE`       | Current position title (must match the employment certificate)   |
-| `CURRENT_ROLE_START` | Start date of the current position, e.g. `Junio 2023`            |
+| Variable        | Purpose                                                          |
+| --------------- | ---------------------------------------------------------------- |
+| `SITE_URL`      | Final https URL. Enables canonical link, Open Graph URL, sitemap |
+| `CONTACT_EMAIL` | Contact email (mailto link and copy button)                      |
+| `GITHUB_URL`    | GitHub profile (https)                                           |
+| `LINKEDIN_URL`  | LinkedIn profile (https)                                         |
+| `CURRENT_ROLE`  | Current position title (must match the employment certificate)   |
 
 Empty or invalid values hide the related link instead of showing a broken one. The build prints
 a warning for each one.
@@ -89,15 +88,14 @@ for screenshots and 400 x 400 px for the profile photo.
 
 ## Updating content
 
-Content is separated from the components. Edit these files and rebuild:
+Content is separated from the components. The admin panel edits `content/portfolio.json` and commits it to
+`main`; it can also be edited by hand. A wrong shape stops the build and says where.
 
-| File                               | Content                                        |
-| ---------------------------------- | ---------------------------------------------- |
-| `src/app/data/profile.data.ts`     | Name, headline, "Sobre mí" text, pillars       |
-| `src/app/data/skills.data.ts`      | Technologies by category and their evidence    |
-| `src/app/data/projects.data.ts`    | Projects, filters, links                       |
-| `src/app/data/career.data.ts`      | Experience, education and courses              |
-| `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere |
+| File                               | Content                                                                        |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| `content/portfolio.json`           | Every text: profile, contact, skills, projects, experience, education, courses |
+| `src/app/data/*.data.ts`           | Filters of the projects and courses sections                                   |
+| `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere                                 |
 
 Skills use `evidence: 'professional' | 'academic'`. There are no percentages or proficiency
 levels on purpose. Each project has a `links` list (https only), shown as buttons in this order:
@@ -111,8 +109,7 @@ links: [
 ```
 
 `kind` (`repository`, `demo`, `docs`) sets the icon and the default label; `label` overrides it.
-The list is plain data, so a future admin panel can deliver it through `PORTFOLIO_CONTENT`
-without changing any component. To add a new kind, extend `ProjectLinkKind` in
+To add a new kind, extend `ProjectLinkKind` in
 `src/app/models/portfolio.models.ts` and `LINK_STYLES` in `project-detail.ts`.
 
 ## Project structure
@@ -151,7 +148,7 @@ builds and uploads `dist/portfolio/browser` to the Cloudflare Pages project `joh
 2. In GitHub, _Settings → Secrets and variables → Actions_:
    - Secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
    - Variables (optional, public values): `SITE_URL`, `CONTACT_EMAIL`, `PROFILE_GITHUB_URL`,
-     `LINKEDIN_URL`, `CURRENT_ROLE`, `CURRENT_ROLE_START`.
+     `LINKEDIN_URL`, `CURRENT_ROLE`.
 3. Run the workflow (push to `main` or _Actions → Deploy to Cloudflare Pages → Run workflow_).
 
 `.node-version` selects Node 24 and `public/_headers` adds the security and cache headers.

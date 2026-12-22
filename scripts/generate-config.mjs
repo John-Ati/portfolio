@@ -1,8 +1,9 @@
-// Generates the public site configuration from `.env` (or the process environment,
-// e.g. Vercel) and detects which optional assets exist in `public/assets`.
+// Generates the public site configuration from `content/portfolio.json` and `.env` (or the
+// process environment, e.g. Vercel), checks the shape of that content and detects which optional assets exist in `public/assets`.
 // Output files are git-ignored and regenerated before every `start` and `build`.
-import { existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
+import { checkContent } from './content-shape.mjs';
 
 const root = process.cwd();
 const envFile = join(root, '.env');
@@ -11,6 +12,22 @@ if (existsSync(envFile)) {
 }
 
 const warnings = [];
+
+// Wrong content must not reach the site: the build stops here, with every problem listed.
+const content = JSON.parse(readFileSync(join(root, 'content', 'portfolio.json'), 'utf8'));
+const problems = checkContent(content);
+if (problems.length > 0) {
+  console.error(`[config] content/portfolio.json is not valid:\n${problems.join('\n')}`);
+  process.exit(1);
+}
+/** What the panel wrote wins over the environment, and goes through the same checks. */
+const own = (key, value) => {
+  if (value) process.env[key] = value;
+};
+own('CONTACT_EMAIL', content.contact.email);
+own('PROFILE_GITHUB_URL', content.contact.githubUrl);
+own('LINKEDIN_URL', content.contact.linkedinUrl);
+own('CURRENT_ROLE', content.contact.currentRole);
 
 function readUrl(key) {
   const value = (process.env[key] ?? '').trim();
@@ -85,7 +102,6 @@ const config = {
   githubUrl: readUrl(process.env.PROFILE_GITHUB_URL ? 'PROFILE_GITHUB_URL' : 'GITHUB_URL'),
   linkedinUrl: readUrl('LINKEDIN_URL'),
   currentRole: readText('CURRENT_ROLE', 'Desarrollador Full Stack'),
-  currentRoleStart: readText('CURRENT_ROLE_START', 'Junio 2023'),
   assets: {
     profilePhoto: images['profile'] ?? null,
     cv: cvFiles['john-ati-heras-cv'] ?? null,

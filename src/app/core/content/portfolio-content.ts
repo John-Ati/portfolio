@@ -1,5 +1,4 @@
-import { InjectionToken, inject } from '@angular/core';
-import { SITE_CONFIG } from '../config/site-config';
+import { InjectionToken } from '@angular/core';
 import type {
   Course,
   Education,
@@ -8,12 +7,11 @@ import type {
   Project,
   SkillCategory,
 } from '../../models/portfolio.models';
-import { staticPortfolioContent } from '../../data/portfolio-content.data';
+import { STATIC_PORTFOLIO_CONTENT } from '../../data/portfolio-content.data';
 
 /**
  * Everything the portfolio shows, in one typed contract.
- * Today it comes from the files in `src/app/data`; a future admin panel can provide the same
- * shape (for example as JSON fetched at build time) without changing any component.
+ * It comes from `content/portfolio.json`, which the admin panel edits.
  */
 export interface PortfolioContent {
   readonly profile: Profile;
@@ -27,7 +25,7 @@ export interface PortfolioContent {
 /** Single entry point for portfolio content. Components inject this instead of importing data. */
 export const PORTFOLIO_CONTENT = new InjectionToken<PortfolioContent>('PORTFOLIO_CONTENT', {
   providedIn: 'root',
-  factory: () => staticPortfolioContent(inject(SITE_CONFIG)),
+  factory: () => STATIC_PORTFOLIO_CONTENT,
 });
 
 /** Total number of technologies across all categories. */

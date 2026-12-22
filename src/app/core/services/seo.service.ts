@@ -66,6 +66,7 @@ export class SeoService {
     const sameAs = [this.config.githubUrl, this.config.linkedinUrl].filter(
       (value): value is string => !!value,
     );
+    const employer = this.content.experience.find((item) => item.current)?.company;
     const data = {
       '@context': 'https://schema.org',
       '@type': 'Person',
@@ -75,7 +76,7 @@ export class SeoService {
       ...(url ? { url } : {}),
       ...(sameAs.length ? { sameAs } : {}),
       address: { '@type': 'PostalAddress', addressCountry: 'EC' },
-      worksFor: { '@type': 'Organization', name: 'Viamatica S.A.' },
+      ...(employer ? { worksFor: { '@type': 'Organization', name: employer } } : {}),
       alumniOf: this.content.education
         .filter((item) => !item.inProgress)
         .map((item) => ({

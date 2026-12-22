@@ -9,7 +9,6 @@ const baseConfig: SiteConfig = {
   githubUrl: null,
   linkedinUrl: null,
   currentRole: 'Desarrollador Full Stack',
-  currentRoleStart: 'Junio 2023',
   assets: {
     profilePhoto: null,
     cv: null,

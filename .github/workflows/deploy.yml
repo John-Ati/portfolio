@@ -24,7 +24,6 @@ jobs:
       PROFILE_GITHUB_URL: ${{ vars.PROFILE_GITHUB_URL }}
       LINKEDIN_URL: ${{ vars.LINKEDIN_URL }}
       CURRENT_ROLE: ${{ vars.CURRENT_ROLE }}
-      CURRENT_ROLE_START: ${{ vars.CURRENT_ROLE_START }}
     steps:
       - uses: actions/checkout@v5
 

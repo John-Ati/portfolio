@@ -1,4 +1,4 @@
-/** Content models. Edit the files in `src/app/data` to update the portfolio. */
+/** Content models: the shape of `content/portfolio.json`, which the admin panel edits. */
 
 export interface Profile {
   readonly fullName: string;
@@ -12,6 +12,15 @@ export interface Profile {
   readonly heroRoles: readonly string[];
   readonly about: readonly string[];
   readonly pillars: readonly Pillar[];
+  /** Lines of the profile tab of the terminal, between the role and the location. */
+  readonly facts: readonly Fact[];
+  /** Lines of the technologies tab of the terminal. */
+  readonly technologies: readonly Fact[];
+}
+
+export interface Fact {
+  readonly key: string;
+  readonly value: string;
 }
 
 export interface Pillar {
@@ -103,6 +112,7 @@ export interface Education {
   readonly level: string;
   /** Short institution name used as its monogram. */
   readonly acronym: string;
+  /** Without it, the approved modules are shown. */
   readonly detail?: string;
   /** Approved and total modules, for programs in progress. */
   readonly progress?: { readonly done: number; readonly total: number };

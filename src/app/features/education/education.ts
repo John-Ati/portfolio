@@ -57,7 +57,12 @@ import { SectionHeader } from '../../shared/ui/section-header';
                     >
                       <span [style.width.%]="(progress.done / progress.total) * 100"></span>
                     </div>
-                    <p class="degree__detail mono">{{ item.detail }}</p>
+                    <p class="degree__detail mono">
+                      {{
+                        item.detail ||
+                          progress.done + ' de ' + progress.total + ' módulos aprobados'
+                      }}
+                    </p>
                   </div>
                 }
               </div>

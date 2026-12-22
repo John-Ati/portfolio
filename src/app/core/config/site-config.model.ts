@@ -1,11 +1,10 @@
-/** Public site configuration. Generated from `.env` by `scripts/generate-config.mjs`. */
+/** Public site configuration. Generated from `content/portfolio.json` and `.env` by `scripts/generate-config.mjs`. */
 export interface SiteConfig {
   readonly siteUrl: string | null;
   readonly contactEmail: string | null;
   readonly githubUrl: string | null;
   readonly linkedinUrl: string | null;
   readonly currentRole: string;
-  readonly currentRoleStart: string;
   readonly assets: SiteAssets;
 }
 
