@@ -4,6 +4,14 @@ const flag = (value) => typeof value === 'boolean';
 const count = (value) => Number.isInteger(value) && value >= 0;
 const https = (value) => text(value) && URL.canParse(value) && new URL(value).protocol === 'https:';
 const id = (value) => text(value) && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value);
+/** Approved and total modules: at least one module, never more approved than exist. */
+const modules = (value) =>
+  typeof value === 'object' &&
+  value !== null &&
+  count(value.done) &&
+  Number.isInteger(value.total) &&
+  value.total > 0 &&
+  value.done <= value.total;
 const oneOf =
   (...values) =>
   (value) =>
@@ -92,7 +100,7 @@ const SHAPE = {
       level: text,
       acronym: text,
       detail: optional((value) => typeof value === 'string'),
-      progress: optional({ done: count, total: count }),
+      progress: optional(modules),
     },
   ],
   courses: [

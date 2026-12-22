@@ -61,6 +61,9 @@ Every value is **public**: it ends up in the website. Never put passwords or API
 | `LINKEDIN_URL`  | LinkedIn profile (https)                                         |
 | `CURRENT_ROLE`  | Current position title (must match the employment certificate)   |
 
+The `contact` block of `content/portfolio.json` wins over `CONTACT_EMAIL`, `PROFILE_GITHUB_URL`,
+`LINKEDIN_URL` and `CURRENT_ROLE`: a variable is used only when that field is `null`.
+
 Empty or invalid values hide the related link instead of showing a broken one. The build prints
 a warning for each one.
 

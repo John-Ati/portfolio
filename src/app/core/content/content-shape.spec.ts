@@ -22,4 +22,19 @@ describe('checkContent', () => {
       'content.courses[1].area: wrong value',
     ]);
   });
+
+  it('rejects a progress bar that cannot be drawn', () => {
+    const [degree] = content.education;
+    const withProgress = (progress: unknown) => ({
+      ...content,
+      education: [{ ...degree, progress }],
+    });
+    expect(checkContent(withProgress({ done: 0, total: 0 }))).toEqual([
+      'content.education[0].progress: wrong value',
+    ]);
+    expect(checkContent(withProgress({ done: 16, total: 15 }))).toEqual([
+      'content.education[0].progress: wrong value',
+    ]);
+    expect(checkContent(withProgress({ done: 15, total: 15 }))).toEqual([]);
+  });
 });
