@@ -30,6 +30,16 @@ npm test               # unit tests (Vitest)
 npm run preview        # serves the built site locally
 ```
 
+## Run locally with Docker
+
+```bash
+docker compose up -d --build   # http://localhost:8080 (nginx serving the prerendered site)
+docker compose down            # stop it
+```
+
+The image builds the site with Node and serves only `dist/portfolio/browser` through nginx,
+with the same clean URLs and headers as production (`docker/nginx.conf`).
+
 ## Configuration (`.env`)
 
 Every value is **public**: it ends up in the website. Never put passwords or API keys here.
