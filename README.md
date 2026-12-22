@@ -160,22 +160,14 @@ The last step of the workflow sends one entry to the panel's **Logs** (contract:
 panel): `Publicado`, `Falló <step>` or `Cancelado`, with the link to the run, its duration and the
 commit. It is skipped on pull requests. The site is static, so there are no request logs.
 
-| Secret            | Purpose                                                         |
-| ----------------- | --------------------------------------------------------------- |
-| `PANEL_LOG_URL`   | Ingest address of the panel, e.g. `https://<panel>/ingest/logs` |
-| `PANEL_LOG_TOKEN` | Token of the `portafolio` service, made in Logs → Conexiones    |
+| Secret            | Purpose                                                                       |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `PANEL_LOG_URL`   | Ingest address of the panel, e.g. `https://<panel>/ingest/logs`               |
+| `PANEL_LOG_TOKEN` | Token of the `portafolio` service for `production`, made in Logs → Conexiones |
 
 Both are repository **secrets**, never variables: the token must not reach the site or the logs.
 While either is empty the step does nothing. A panel that is down, slow (5 s) or refuses the entry
 only prints one line; the deploy is never affected. Test the script with `npm run test:scripts`.
-
-To try it from this PC against a local panel, with the token in the shell only:
-
-```powershell
-$env:PANEL_LOG_URL = 'http://localhost:8790/ingest/logs'
-$env:PANEL_LOG_TOKEN = Read-Host 'Token' -MaskInput
-node scripts/send-log.mjs
-```
 
 `.node-version` selects Node 24 and `public/_headers` adds the security and cache headers.
 
