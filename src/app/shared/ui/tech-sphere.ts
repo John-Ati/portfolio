@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
+import { TECH_ICONS, brandColor, monogram } from '../../core/icons/tech-icons';
 import { MotionService } from '../../core/services/motion.service';
 
 export interface SphereItem {
@@ -24,6 +24,8 @@ interface SphereNode {
   readonly path: Path2D | null;
   /** Uploaded icon, drawn once it has loaded. */
   readonly image: HTMLImageElement | null;
+  /** Of its brand; without it, the accent of the page. */
+  readonly color: string | null;
   /** Line icon: stroked instead of filled. */
   readonly stroke: boolean;
   readonly label: string;
@@ -45,7 +47,6 @@ const ASCII_RAMP = '.:-=+*#%';
 interface Palette {
   /** 'r, g, b' channels for rgba(). */
   readonly accent: string;
-  readonly text: string;
   readonly bg: string;
 }
 const AUTO_SPEED = 0.0032;
@@ -274,13 +275,11 @@ export class TechSphere {
         ctx.stroke();
         ctx.lineWidth = 1;
 
-        ctx.fillStyle =
-          front > 0.72 ? `rgba(${palette.text}, ${alpha})` : `rgba(${palette.accent}, ${alpha})`;
+        // Every icon keeps its color, the uploaded ones too, and fades as it goes to the back.
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = node.color ?? `rgb(${palette.accent})`;
         if (node.image?.complete && node.image.naturalWidth > 0) {
-          ctx.save();
-          ctx.globalAlpha = alpha;
           ctx.drawImage(node.image, point.x - size / 2, point.y - size / 2, size, size);
-          ctx.restore();
         } else if (node.path) {
           ctx.save();
           ctx.translate(point.x - size / 2, point.y - size / 2);
@@ -301,6 +300,7 @@ export class TechSphere {
           ctx.textBaseline = 'middle';
           ctx.fillText(node.label, point.x, point.y);
         }
+        ctx.globalAlpha = 1;
       }
     };
 
@@ -427,6 +427,7 @@ function buildNodes(
       ...points[i],
       path: icon ? new Path2D(icon.path) : null,
       image: upload ? loadImage(upload) : null,
+      color: brandColor(icon),
       stroke: !!icon?.stroke,
       name: item.name,
       label: monogram(item.name),
@@ -452,14 +453,5 @@ function readPalette(element: HTMLElement): Palette {
   return {
     accent: channels('--accent-rgb', '56 199 255'),
     bg: channels('--bg-rgb', '10 13 19'),
-    text: toChannels(style.getPropertyValue('--text').trim()) ?? '232, 236, 243',
   };
-}
-
-/** Converts '#rrggbb' to 'r, g, b'. */
-function toChannels(hex: string): string | null {
-  const match = /^#([0-9a-f]{6})$/i.exec(hex);
-  if (!match) return null;
-  const value = Number.parseInt(match[1], 16);
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255].join(', ');
 }

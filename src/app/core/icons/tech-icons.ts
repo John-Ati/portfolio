@@ -183,3 +183,16 @@ export function monogram(name: string): string {
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
 }
+
+/** The color of its brand, or null when it has none or it is so dark that the dark background would hide it. */
+export function brandColor(icon: TechIcon | null | undefined): string | null {
+  return icon && !isTooDark(icon.hex) ? `#${icon.hex}` : null;
+}
+
+function isTooDark(hex: string): boolean {
+  const value = Number.parseInt(hex, 16);
+  const r = (value >> 16) & 255;
+  const g = (value >> 8) & 255;
+  const b = value & 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70;
+}

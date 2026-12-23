@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { SITE_CONFIG } from '../../core/config/site-config';
-import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
+import { TECH_ICONS, brandColor, monogram } from '../../core/icons/tech-icons';
 
 /** Uploaded icon with its own colors, brand icon from the registry, or a monogram when the technology has none. Decorative. */
 @Component({
@@ -71,17 +71,5 @@ export class TechIcon {
     return key ? (TECH_ICONS[key] ?? null) : null;
   });
   protected readonly letters = computed(() => monogram(this.name()));
-  protected readonly brand = computed(() => {
-    const icon = this.icon();
-    // Very dark brand colors would be invisible on the dark background.
-    return icon && !isTooDark(icon.hex) ? `#${icon.hex}` : 'var(--accent)';
-  });
-}
-
-function isTooDark(hex: string): boolean {
-  const value = Number.parseInt(hex, 16);
-  const r = (value >> 16) & 255;
-  const g = (value >> 8) & 255;
-  const b = value & 255;
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70;
+  protected readonly brand = computed(() => brandColor(this.icon()) ?? 'var(--accent)');
 }
