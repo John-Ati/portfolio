@@ -18,4 +18,6 @@ export interface SiteAssets {
   readonly projectImages: Readonly<Record<string, string>>;
   /** Institution logo path by education id, e.g. "ug" or "unemi" (file basename). */
   readonly institutionLogos: Readonly<Record<string, string>>;
+  /** Icon path by the `icon` of a skill (file basename), for those uploaded from the admin panel. */
+  readonly skillIcons: Readonly<Record<string, string>>;
 }

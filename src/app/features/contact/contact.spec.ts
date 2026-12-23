@@ -15,6 +15,7 @@ const baseConfig: SiteConfig = {
     certificates: {},
     projectImages: {},
     institutionLogos: {},
+    skillIcons: {},
   },
 };
 

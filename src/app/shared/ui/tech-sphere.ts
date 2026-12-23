@@ -8,6 +8,7 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { SITE_CONFIG } from '../../core/config/site-config';
 import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
 import { MotionService } from '../../core/services/motion.service';
 
@@ -21,6 +22,8 @@ interface SphereNode {
   readonly y: number;
   readonly z: number;
   readonly path: Path2D | null;
+  /** Uploaded icon, drawn once it has loaded. */
+  readonly image: HTMLImageElement | null;
   /** Line icon: stroked instead of filled. */
   readonly stroke: boolean;
   readonly label: string;
@@ -103,6 +106,7 @@ export class TechSphere {
   private readonly canvasRef = viewChild.required<ElementRef<HTMLCanvasElement>>('canvas');
   private readonly tooltipRef = viewChild.required<ElementRef<HTMLSpanElement>>('tooltip');
   private readonly motion = inject(MotionService);
+  private readonly uploads = inject(SITE_CONFIG).assets.skillIcons;
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
@@ -115,7 +119,7 @@ export class TechSphere {
     if (!context) return;
     const ctx: CanvasRenderingContext2D = context;
 
-    const nodes = buildNodes(this.items());
+    const nodes = buildNodes(this.items(), this.uploads);
     let width = 0;
     let height = 0;
     let rotationX = -0.35;
@@ -272,7 +276,12 @@ export class TechSphere {
 
         ctx.fillStyle =
           front > 0.72 ? `rgba(${palette.text}, ${alpha})` : `rgba(${palette.accent}, ${alpha})`;
-        if (node.path) {
+        if (node.image?.complete && node.image.naturalWidth > 0) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(node.image, point.x - size / 2, point.y - size / 2, size, size);
+          ctx.restore();
+        } else if (node.path) {
           ctx.save();
           ctx.translate(point.x - size / 2, point.y - size / 2);
           ctx.scale(size / 24, size / 24);
@@ -314,6 +323,8 @@ export class TechSphere {
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(tick);
     };
+    // With reduced motion nothing else would draw them once they arrive.
+    for (const { image } of nodes) image?.addEventListener('load', schedule);
 
     const onPointerDown = (event: PointerEvent) => {
       dragging = true;
@@ -388,7 +399,10 @@ export class TechSphere {
 }
 
 /** Evenly distributes items on a unit sphere (Fibonacci lattice) and links each to its 2 nearest. */
-function buildNodes(items: readonly SphereItem[]): SphereNode[] {
+function buildNodes(
+  items: readonly SphereItem[],
+  uploads: Readonly<Record<string, string>>,
+): SphereNode[] {
   const count = items.length;
   const golden = Math.PI * (3 - Math.sqrt(5));
   const points = items.map((_, i) => {
@@ -408,15 +422,23 @@ function buildNodes(items: readonly SphereItem[]): SphereNode[] {
       .slice(0, 2)
       .map(({ j }) => j);
     const icon = item.icon ? TECH_ICONS[item.icon] : undefined;
+    const upload = uploads[item.icon ?? ''];
     return {
       ...points[i],
       path: icon ? new Path2D(icon.path) : null,
+      image: upload ? loadImage(upload) : null,
       stroke: !!icon?.stroke,
       name: item.name,
       label: monogram(item.name),
       neighbors,
     };
   });
+}
+
+function loadImage(src: string): HTMLImageElement {
+  const image = new Image();
+  image.src = src;
+  return image;
 }
 
 function clamp(value: number, min: number, max: number): number {

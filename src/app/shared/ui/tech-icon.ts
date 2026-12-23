@@ -1,13 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { SITE_CONFIG } from '../../core/config/site-config';
 import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
 
-/** Brand icon from the registry, or a monogram when the technology has none. Decorative. */
+/** Uploaded icon with its own colors, brand icon from the registry, or a monogram when the technology has none. Decorative. */
 @Component({
   selector: 'app-tech-icon',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { 'aria-hidden': 'true', '[style.--brand]': 'brand()' },
   template: `
-    @if (icon(); as data) {
+    @if (uploaded(); as src) {
+      <img [src]="src" alt="" [attr.width]="size()" [attr.height]="size()" />
+    } @else if (icon(); as data) {
       <svg
         viewBox="0 0 24 24"
         [attr.width]="size()"
@@ -31,6 +34,9 @@ import { TECH_ICONS, monogram } from '../../core/icons/tech-icons';
     :host {
       display: inline-flex;
       color: inherit;
+    }
+    img {
+      object-fit: contain;
     }
     svg {
       fill: currentColor;
@@ -58,6 +64,8 @@ export class TechIcon {
   readonly iconKey = input<string | undefined>(undefined);
   readonly size = input(28);
 
+  private readonly uploads = inject(SITE_CONFIG).assets.skillIcons;
+  protected readonly uploaded = computed(() => this.uploads[this.iconKey() ?? ''] ?? null);
   protected readonly icon = computed(() => {
     const key = this.iconKey();
     return key ? (TECH_ICONS[key] ?? null) : null;

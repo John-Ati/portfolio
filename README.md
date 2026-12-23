@@ -99,6 +99,7 @@ Content is separated from the components. The admin panel edits `content/portfol
 | `content/portfolio.json`           | Every text: profile, contact, skills, projects, experience, education, courses |
 | `src/app/data/*.data.ts`           | Filters of the projects and courses sections                                   |
 | `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere                                 |
+| `public/assets/icons`              | Icons uploaded from the panel, named as the `icon` of their skill (`own-...`)  |
 
 Skills use `evidence: 'professional' | 'academic'`. There are no percentages or proficiency
 levels on purpose. Each project has a `links` list (https only), shown as buttons in this order:

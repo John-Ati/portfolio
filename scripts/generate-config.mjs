@@ -108,6 +108,7 @@ const config = {
     certificates: scanFolder('certificates', CERT_EXT),
     projectImages: scanFolder('projects', IMAGE_EXT),
     institutionLogos: scanFolder('education', [...IMAGE_EXT, '.svg']),
+    skillIcons: scanFolder('icons', ['.svg', '.webp', '.png']),
   },
 };
 
