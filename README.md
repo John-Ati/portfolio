@@ -5,7 +5,7 @@ static prerendering with incremental hydration), TypeScript in strict mode and S
 
 - Terminal-inspired design system with dark and light themes; every component and visual was
   written for this project.
-- Content comes from the verified CV and lives in typed data files, separate from the components.
+- Content comes from the verified CV and is edited in a private admin panel, separate from the components.
 
 ## Requirements
 
@@ -91,15 +91,27 @@ for screenshots and 400 x 400 px for the profile photo.
 
 ## Updating content
 
-Content is separated from the components. The admin panel edits `content/portfolio.json` and commits it to
-`main`; it can also be edited by hand. A wrong shape stops the build and says where.
+Content is edited and published in the admin panel, and lives in its database. A publication is seen at once,
+without GitHub or a new build:
 
-| File                               | Content                                                                        |
-| ---------------------------------- | ------------------------------------------------------------------------------ |
-| `content/portfolio.json`           | Every text: profile, contact, skills, projects, experience, education, courses |
-| `src/app/data/*.data.ts`           | Filters of the projects and courses sections                                   |
-| `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere                                 |
-| `public/assets/icons`              | Icons uploaded from the panel, named as the `icon` of their skill (`own-...`)  |
+1. `functions/[[path]].js` (Cloudflare Pages Functions) asks the panel's API for the last publication on each
+   visit, by the service binding of `wrangler.toml`. The API only gives what was published.
+2. When it is not what the page was built with, it goes inside the page and `src/app/live-page.ts` makes the
+   page again with it, out of sight, before changing one for the other.
+3. When the panel does not answer in 2.5 s, the visitor gets the page as it was built.
+
+Photos, icons and PDFs are served from `/api/files/<name>`.
+
+The built pages are what search engines without JavaScript and link previews read. Every deploy brings the last
+publication into them (`npm run content`); to refresh them without a code change, run the workflow by hand.
+A wrong shape stops the build and says where.
+
+| File                               | Content                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------------------- |
+| `content/portfolio.json`           | The texts the site is built with, and what local work uses. Edit them in the panel |
+| `content/files.json`               | The files that go with them                                                        |
+| `src/app/data/*.data.ts`           | Filters of the projects and courses sections                                       |
+| `src/app/core/icons/tech-icons.ts` | Brand icons available to the skills and sphere                                     |
 
 Skills use `evidence: 'professional' | 'academic'`. There are no percentages or proficiency
 levels on purpose. Each project has a `links` list (https only), shown as buttons in this order:
@@ -121,11 +133,12 @@ To add a new kind, extend `ProjectLinkKind` in
 ```
 src/app/
   core/       config (generated from .env), icons, navigation, services (SEO, scroll, motion)
-  data/       portfolio content
+  data/       the content of the build and the filters
   models/     TypeScript interfaces for the content
   shared/     reusable UI (section header, icons, 3D sphere), directives, utilities
   features/   one folder per section (navbar, hero, about, skills, projects, ...)
-scripts/      generate-config.mjs (reads .env, detects assets, writes robots/sitemap)
+functions/    gives each page the last publication (Cloudflare Pages)
+scripts/      generate-config.mjs (reads .env, detects assets, writes robots/sitemap/_routes), pull-content.mjs
 ```
 
 ## Routes
@@ -159,7 +172,7 @@ builds and uploads `dist/portfolio/browser` to the Cloudflare Pages project `joh
 
 The last step of the workflow sends one entry to the panel's **Logs** (contract: `LOGS.md` of the
 panel): `Publicado`, `Falló <step>` or `Cancelado`, with the link to the run, its duration and the
-commit. It is skipped on pull requests. The site is static, so there are no request logs.
+commit. It is skipped on pull requests. The visits are written by the panel itself.
 
 | Secret            | Purpose                                                                       |
 | ----------------- | ----------------------------------------------------------------------------- |
@@ -181,7 +194,8 @@ only prints one line; the deploy is never affected. Test the script with `npm ru
    (`SITE_URL` must be the final Vercel or custom domain URL).
 4. Deploy. Every push to the main branch redeploys the site.
 
-Any static host works as well: upload the contents of `dist/portfolio/browser`.
+Any static host works as well: upload the contents of `dist/portfolio/browser`. There the site shows what it was
+built with: publications need a new deploy.
 
 ## Accessibility and performance notes
 

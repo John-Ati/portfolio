@@ -2,29 +2,30 @@
 <app-navbar />
 <main id="contenido" tabindex="-1">
   <app-hero />
-  <!-- Prerendered for SEO; JavaScript hydrates each section when it scrolls into view. -->
-  @defer (hydrate on viewport) {
+  <!-- Prerendered for SEO; JavaScript hydrates each section when it scrolls into view. `on immediate` is for
+       the page that is made in the browser (live-page.ts). -->
+  @defer (on immediate; hydrate on viewport) {
     <app-about />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-skills />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-projects />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-experience />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-education />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-certifications />
   }
-  @defer (hydrate on viewport) {
+  @defer (on immediate; hydrate on viewport) {
     <app-contact />
   }
 </main>
-@defer (hydrate on viewport) {
+@defer (on immediate; hydrate on viewport) {
   <app-footer />
 }

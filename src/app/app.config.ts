@@ -1,4 +1,8 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  mergeApplicationConfig,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import {
@@ -7,10 +11,12 @@ import {
   withIncrementalHydration,
 } from '@angular/platform-browser';
 
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
-    provideClientHydration(withEventReplay(), withIncrementalHydration()),
-  ],
+/** What every way of starting the page needs. */
+export const baseConfig: ApplicationConfig = {
+  providers: [provideBrowserGlobalErrorListeners(), provideRouter(routes)],
 };
+
+/** Takes over the prerendered page. */
+export const appConfig: ApplicationConfig = mergeApplicationConfig(baseConfig, {
+  providers: [provideClientHydration(withEventReplay(), withIncrementalHydration())],
+});

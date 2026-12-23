@@ -1,0 +1,9 @@
+# The site in the cloud: a Cloudflare Pages project. Nothing here is a secret.
+name = "john-ati"
+pages_build_output_dir = "dist/portfolio/browser"
+compatibility_date = "2026-10-01"
+
+# The API of the admin panel. `functions/` only asks it for `/public/portfolio`: what was published.
+[[services]]
+binding = "PANEL"
+service = "panel-administrativo-api"

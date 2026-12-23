@@ -1,4 +1,4 @@
-/** Public site configuration. Generated from `content/portfolio.json` and `.env` by `scripts/generate-config.mjs`. */
+/** Public site configuration: `.env` (`scripts/generate-config.mjs`) with what the content has over it (`siteConfigOf`). */
 export interface SiteConfig {
   readonly siteUrl: string | null;
   readonly contactEmail: string | null;

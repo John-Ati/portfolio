@@ -49,6 +49,9 @@ Thumbs.db
 # Generated at build time
 src/app/core/config/site-config.generated.ts
 public/robots.txt
+public/_routes.json
+# Made by wrangler
+.wrangler/
 public/sitemap.xml
 
 # Internal task notes

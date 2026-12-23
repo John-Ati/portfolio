@@ -1,5 +1,5 @@
-// Generates the public site configuration from `content/portfolio.json` and `.env` (or the
-// process environment, e.g. Vercel), checks the shape of that content and detects which optional assets exist in `public/assets`.
+// Generates the public site configuration from `.env` (or the process environment, e.g. Vercel),
+// checks the shape of `content/portfolio.json` and detects which optional assets exist in `public/assets`.
 // Output files are git-ignored and regenerated before every `start` and `build`.
 import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, extname, join } from 'node:path';
@@ -20,19 +20,11 @@ if (problems.length > 0) {
   console.error(`[config] content/portfolio.json is not valid:\n${problems.join('\n')}`);
   process.exit(1);
 }
-/** What the panel wrote wins over the environment, and goes through the same checks. */
-const own = (key, value) => {
-  if (value) process.env[key] = value;
-};
-own('CONTACT_EMAIL', content.contact.email);
-own('PROFILE_GITHUB_URL', content.contact.githubUrl);
-own('LINKEDIN_URL', content.contact.linkedinUrl);
-own('CURRENT_ROLE', content.contact.currentRole);
 
 function readUrl(key) {
   const value = (process.env[key] ?? '').trim();
   if (!value) {
-    warnings.push(`${key} is empty: the related link is hidden.`);
+    warnings.push(`${key} is empty: the related link is only shown if the content has it.`);
     return null;
   }
   try {
@@ -52,7 +44,7 @@ function readUrl(key) {
 function readEmail(key) {
   const value = (process.env[key] ?? '').trim();
   if (!value) {
-    warnings.push(`${key} is empty: the email contact is hidden.`);
+    warnings.push(`${key} is empty: the email contact is only shown if the content has it.`);
     return null;
   }
   if (!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(value)) {
@@ -135,6 +127,12 @@ const SECTION_PATHS = [
   'cursos',
   'contacto',
 ];
+// What goes through `functions/`, and so counts as a request in Cloudflare: the pages and the content of the panel.
+const include = ['/api/*', '/', ...SECTION_PATHS.filter(Boolean).map((path) => `/${path}*`)];
+writeFileSync(
+  join(root, 'public', '_routes.json'),
+  `${JSON.stringify({ version: 1, include, exclude: [] }, null, 2)}\n`,
+);
 if (siteUrl) {
   const urls = SECTION_PATHS.map((path) => `  <url><loc>${siteUrl}/${path}</loc></url>`).join('\n');
   writeFileSync(

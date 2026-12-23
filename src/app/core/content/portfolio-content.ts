@@ -11,7 +11,8 @@ import { STATIC_PORTFOLIO_CONTENT } from '../../data/portfolio-content.data';
 
 /**
  * Everything the portfolio shows, in one typed contract.
- * It comes from `content/portfolio.json`, which the admin panel edits.
+ * The admin panel publishes it. What is built comes from `content/portfolio.json`, and what was
+ * published after the build from `live-content.ts`.
  */
 export interface PortfolioContent {
   readonly profile: Profile;
